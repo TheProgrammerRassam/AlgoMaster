@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>دليل أساسيات تصميم وتحليل الخوارزميات</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+      --positive: #198038;
+      --warning: #b28600;
+      --focus: #0f62fe;
+
+      --font-headline: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #161616;
+      --surface-container-low: #262626;
+      --surface-container: #262626;
+      --surface-container-high: #393939;
+      --on-surface: #f4f4f4;
+      --on-surface-variant: #c6c6c6;
+      --outline: #8d8d8d;
+      --outline-variant: #393939;
+      --primary: #78a9ff;
+      --on-primary: #161616;
+      --primary-container: #002d9c;
+      --on-primary-container: #edf5ff;
+      --secondary: #a8a8a8;
+      --tertiary: #42be65;
+      --error: #ff8389;
+      --on-error: #161616;
+      --data-1: #78a9ff;
+      --data-2: #be95ff;
+      --data-3: #08bdba;
+      --data-4: #ff7eb6;
+      --data-context: #6f6f6f;
+      --positive: #42be65;
+      --warning: #f1c21b;
+      --focus: #78a9ff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-header {
+      border-bottom: var(--rule);
+      background: var(--background);
+      padding: var(--space-lg) var(--space-lg);
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .title-block h1 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.2;
+    }
+    .title-block h1 strong { font-weight: 700; }
+    .title-block p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 18%);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .kpi-strip {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .kpi-tile.is-primary { border-bottom: var(--indicator); }
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-val {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1400px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .text-input, .select-input, .notes-area {
+      width: 100%;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 40px;
+      border-radius: var(--rounded);
+    }
+    .notes-area { min-height: 90px; resize: vertical; }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .chip {
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      min-height: 32px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .chip.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .algo-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 62vh;
+      overflow-y: auto;
+      border-top: var(--rule);
+    }
+    .algo-nav li + li { border-top: var(--rule); }
+    .algo-nav-btn {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 0;
+      border-right: 2px solid transparent;
+      padding: var(--space-sm) var(--space-sm);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .algo-nav-btn:hover { background: var(--surface-container-high); }
+    .algo-nav-btn.active {
+      background: var(--background);
+      border-right: var(--indicator);
+      font-weight: 600;
+    }
+    .algo-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-width: 24px;
+    }
+    .algo-title-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .algo-sub {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .done-dot {
+      color: var(--positive);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    /* Main Content */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .algo-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .algo-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+    }
+    .algo-head h2 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--headline-size);
+      font-weight: 600;
+    }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      height: 24px;
+    }
+
+    /* Visualizer + Code split */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .panel-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .viz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .viz-controls .field-group { flex: 1; min-width: 170px; }
+
+    .transport-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-container);
+      padding: var(--space-sm);
+    }
+    .transport-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 290px;
+      background: var(--surface-container-low);
+      border: var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: 290px;
+      display: block;
+    }
+
+    .step-banner {
+      background: var(--surface-container);
+      border-right: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    .vars-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .var-chip {
+      background: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+    }
+    .var-chip span { color: var(--on-surface-variant); margin-left: var(--space-xs); }
+
+    /* Pseudocode */
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--rule);
+    }
+    .code-line {
+      display: flex;
+      padding: 2px var(--space-sm);
+      border-left: 3px solid transparent;
+      white-space: pre;
+    }
+    .code-line.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--primary);
+      font-weight: 600;
+    }
+    .ln {
+      min-width: 28px;
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+    .kw { color: var(--data-2); font-weight: 600; }
+    .cm { color: var(--on-surface-variant); font-style: italic; }
+
+    /* Details grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .detail-panel {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+    .detail-panel h3 {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--subhead-size);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+    }
+    .detail-panel ol, .detail-panel ul {
+      margin: 0;
+      padding-right: var(--space-lg);
+    }
+    .detail-panel li + li { margin-top: var(--space-xs); }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    table.data-table th {
+      background: var(--surface-container-high);
+      text-align: right;
+      padding: var(--space-sm);
+      font-weight: 600;
+    }
+    table.data-table td {
+      padding: var(--space-sm);
+      border-top: var(--rule);
+    }
+    table.data-table tr:nth-child(even) td { background: var(--surface-container-low); }
+    .mono { font-family: 'IBM Plex Mono', monospace; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    /* Math Reference Section */
+    .math-section {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .math-section h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .math-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .math-card {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+    .math-card h3 {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+    .formula-block {
+      direction: ltr;
+      text-align: center;
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      margin: var(--space-xs) 0;
+      overflow-x: auto;
+    }
+    .status-msg {
+      font-size: 0.85rem;
+      color: var(--error);
+      min-height: 1.2em;
+    }
+    .status-msg.ok { color: var(--positive); }
+
+    .mobile-nav-select { display: none; }
+
+    @media (max-width: 960px) {
+      .workbench { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .page-grid { grid-template-columns: 1fr; padding: var(--space-sm); }
+      .sidebar { position: static; }
+      .algo-nav { max-height: 240px; }
+      .mobile-nav-select { display: block; }
+    }
+    @media print {
+      .sidebar, .header-actions, .transport-bar, .viz-controls { display: none !important; }
+      .page-grid { grid-template-columns: 1fr; }
+      .algo-card, .math-section { break-inside: avoid; border: var(--rule); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>أساسيات <strong>تصميم وتحليل الخوارزميات</strong></h1>
+      <p>دليل دراسي تفاعلي ومحاكي بصري لجميع الخوارزميات الـ 23 المقررة — من أساسيات إقليدس والقوة الغاشمة إلى البحث في الرسوم البيانية والقوانين الرياضية.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn" id="btn-theme" onclick="toggleTheme()">
+        <i data-lucide="moon" aria-hidden="true"></i>
+        <span id="theme-label">الوضع الليلي</span>
+      </button>
+      <button type="button" class="btn" onclick="exportNotes()">
+        <i data-lucide="download" aria-hidden="true"></i>
+        <span>تصدير الملاحظات</span>
+      </button>
+      <button type="button" class="btn btn-outline" onclick="window.print()">
+        <i data-lucide="printer" aria-hidden="true"></i>
+        <span>طباعة</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="kpi-strip" aria-label="ملخص التقدم">
+  <div class="kpi-tile is-primary">
+    <div class="kpi-label">الخوارزمية النشطة</div>
+    <div class="kpi-val" id="kpi-active">01 / 23</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-label">نسبة الإنجاز الدراسي</div>
+    <div class="kpi-val" id="kpi-done">0 / 23</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-label">إجمالي خطوات المحاكاة الحالية</div>
+    <div class="kpi-val" id="kpi-steps">0</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-label">أسوأ تعقيد زمني للخوارزمية</div>
+    <div class="kpi-val mono" id="kpi-worst">O(log n)</div>
+  </div>
+</section>
+
+<main class="page-grid">
+  <aside class="sidebar" aria-label="فهرس الخوارزميات">
+    <div class="field-group">
+      <label class="field-label" for="search-input">بحث حي في الخوارزميات</label>
+      <input id="search-input" class="text-input" type="search" placeholder="ابحث بالاسم العربي أو الإنجليزي…" oninput="handleSearch(this.value)">
+    </div>
+
+    <div class="field-group">
+      <span class="field-label">تصفية حسب التصنيف</span>
+      <div class="cat-chips" id="cat-chips"></div>
+    </div>
+
+    <div class="field-group">
+      <span class="field-label">القائمة (<span id="nav-count">23</span>)</span>
+      <ul class="algo-nav" id="algo-nav"></ul>
+    </div>
+
+    <a href="#math-reference" class="btn btn-outline" style="text-decoration:none;">
+      <i data-lucide="sigma" aria-hidden="true"></i>
+      <span>الانتقال إلى القوانين الرياضية</span>
+    </a>
+  </aside>
+
+  <div class="main-col">
+    <article class="algo-card" id="algo-view">
+      <div class="algo-head">
+        <div>
+          <span class="tag-pill" id="algo-cat-badge">عددي</span>
+          <h2 id="algo-title">1. خوارزمية إقليدس</h2>
+          <p id="algo-summary" style="margin:0;color:var(--on-surface-variant);"></p>
+        </div>
+        <button type="button" class="btn" id="btn-mark-done" onclick="toggleDone()">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span id="done-btn-text">تحديد كمكتمل</span>
+        </button>
+      </div>
+
+      <!-- Visualizer & Pseudocode Workbench -->
+      <div class="workbench">
+        <section class="panel-box" aria-label="المحاكي التفاعلي">
+          <div class="panel-head">
+            <span>المحاكي البصري التفاعلي</span>
+            <span class="mono" id="step-counter" style="font-size:0.8rem;color:var(--on-surface-variant);">0 / 0</span>
+          </div>
+
+          <div class="viz-controls">
+            <div class="field-group">
+              <label class="field-label" id="custom-input-label" for="custom-input">المدخلات</label>
+              <input id="custom-input" class="text-input mono" type="text" style="text-align:left;" oninput="clearInputMsg()">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="applyCustomInput()">تطبيق</button>
+            <button type="button" class="btn" onclick="randomizeInput()">
+              <i data-lucide="shuffle" aria-hidden="true"></i>
+              <span>عشوائي</span>
+            </button>
+          </div>
+          <div id="input-msg" class="status-msg" role="status"></div>
+
+          <div class="transport-bar">
+            <div class="transport-btns">
+              <button type="button" class="btn btn-primary" id="btn-play" onclick="togglePlay()" aria-label="تشغيل أو إيقاف">
+                <i data-lucide="play" aria-hidden="true"></i>
+                <span id="play-text">تشغيل</span>
+              </button>
+              <button type="button" class="btn" onclick="stepPrev()" aria-label="الخطوة السابقة">السابق</button>
+              <button type="button" class="btn" onclick="stepNext()" aria-label="الخطوة التالية">التالي</button>
+              <button type="button" class="btn" onclick="resetSim()" aria-label="إعادة تشغيل">إعادة</button>
+            </div>
+            <div class="speed-box">
+              <label for="speed-range">السرعة</label>
+              <input id="speed-range" type="range" min="150" max="1500" step="50" value="700" oninput="setSpeed(this.value)">
+              <span class="mono" id="speed-val">700ms</span>
+            </div>
+          </div>
+
+          <div class="svg-stage" id="svg-stage" aria-label="لوحة الرسم البصري"></div>
+
+          <div class="step-banner" id="step-note">جاهز للتنفيذ…</div>
+
+          <div class="field-group">
+            <span class="field-label">متغيرات الحالة لحظياً</span>
+            <div class="vars-grid" id="vars-grid"></div>
+          </div>
+        </section>
+
+        <section class="panel-box" aria-label="الكود الزائف">
+          <div class="panel-head">
+            <span>الكود الزائف (Pseudocode)</span>
+            <span class="mono" id="active-line-badge" style="font-size:0.8rem;color:var(--primary);">Line —</span>
+          </div>
+          <div class="code-box" id="code-box"></div>
+          <div class="field-group">
+            <label class="field-label" for="algo-notes">ملاحظاتك الدراسية لهذه الخوارزمية</label>
+            <textarea id="algo-notes" class="notes-area" placeholder="دوّن ملاحظاتك أو أسئلتك هنا (تحفظ تلقائياً)…" oninput="saveNote(this.value)"></textarea>
+          </div>
+        </section>
+      </div>
+
+      <!-- Explanation, Complexity & Optimizations -->
+      <div class="details-grid">
+        <section class="detail-panel">
+          <h3>الشرح المرقّم والتتبع العددي</h3>
+          <ol id="algo-steps-list"></ol>
+          <p id="algo-trace-text" style="margin-top:var(--space-sm);padding:var(--space-sm);background:var(--surface-container-low);font-size:0.875rem;"></p>
+        </section>
+
+        <section class="detail-panel">
+          <h3>جدول التعقيد الزمني والمكاني</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>الحالة</th><th>التعقيد</th></tr>
+            </thead>
+            <tbody id="complexity-tbody"></tbody>
+          </table>
+          <h3 style="margin-top:var(--space-md);">التحسينات والبدائل الممكنة</h3>
+          <p id="algo-opt-text" style="margin:0;"></p>
+        </section>
+      </div>
+    </article>
+
+    <!-- Math Reference Section -->
+    <section class="math-section" id="math-reference">
+      <h2>القوانين والمعادلات الرياضية الأساسية لتحليل الخوارزميات</h2>
+      <div class="math-grid">
+        <div class="math-card">
+          <h3>1. التعقيد غير المتناظر (Asymptotic Notations)</h3>
+          <p>تُقاس كفاءة الخوارزمية بعدد مرات تنفيذ العملية الأساسية <bdi dir="ltr">C(n)</bdi> ضمن زمن تقريبي <bdi dir="ltr">T(n) ≈ c_op · C(n)</bdi>.</p>
+          <div class="formula-block">$$f(n) \in O(g(n)) \iff \exists\, c > 0, n_0 \ge 0 : f(n) \le c\,g(n)\;\forall n \ge n_0$$</div>
+          <div class="formula-block">$$f(n) \in \Omega(g(n)) \iff \exists\, c > 0, n_0 \ge 0 : f(n) \ge c\,g(n)\;\forall n \ge n_0$$</div>
+          <div class="formula-block">$$f(n) \in \Theta(g(n)) \iff c_1\,g(n) \le f(n) \le c_2\,g(n)\;\forall n \ge n_0$$</div>
+          <ul>
+            <li><strong>اختبار النهايات:</strong> إذا كان <bdi dir="ltr">lim(T(n)/g(n)) = 0</bdi> فإن <bdi dir="ltr">T(n)</bdi> أصغر رتبة، وإذا ساوى ثابتاً <bdi dir="ltr">c &gt; 0</bdi> فهما من الرتبة نفسها <bdi dir="ltr">Θ</bdi>، وإذا ساوى <bdi dir="ltr">∞</bdi> فإن <bdi dir="ltr">T(n)</bdi> أكبر رتبة.</li>
+            <li><strong>قاعدة الجمع:</strong> <bdi dir="ltr">f1(n) + f2(n) ∈ O(max{g1(n), g2(n)})</bdi>، وكذلك <bdi dir="ltr">f(n) ∈ O(g(n)) ⇔ g(n) ∈ Ω(f(n))</bdi>.</li>
+            <li><strong>ترتيب النمو:</strong> <bdi dir="ltr">1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</bdi></li>
+            <li><strong>قاعدة لوبيتال وستيرلنغ:</strong> <bdi dir="ltr">lim f(n)/g(n) = lim f′(n)/g′(n)</bdi> وتقريب <bdi dir="ltr">n! ≈ √(2πn)·(n/e)ⁿ</bdi>.</li>
+          </ul>
+        </div>
+
+        <div class="math-card">
+          <h3>2. معادلات المجموع القياسية لتحليل الحلقات</h3>
+          <div class="formula-block">$$\sum_{i=l}^{u} 1 = u - l + 1 \quad,\quad \sum_{i=1}^{n} 1 = n \in \Theta(n)$$</div>
+          <div class="formula-block">$$\sum_{i=1}^{n} i = 1 + 2 + \dots + n = \frac{n(n+1)}{2} \approx \frac{n^2}{2} \in \Theta(n^2)$$</div>
+          <div class="formula-block">$$\sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6} \approx \frac{n^3}{3} \in \Theta(n^3)$$</div>
+          <div class="formula-block">$$\sum_{i=0}^{n} a^i = \frac{a^{n+1} - 1}{a - 1}\;(a \neq 1) \quad,\quad \sum_{i=0}^{n} 2^i = 2^{n+1}-1 \in \Theta(2^n)$$</div>
+          <ul>
+            <li><strong>الخطية:</strong> <bdi dir="ltr">∑(aᵢ ± bᵢ) = ∑aᵢ ± ∑bᵢ</bdi> و <bdi dir="ltr">∑c·aᵢ = c·∑aᵢ</bdi>.</li>
+          </ul>
+        </div>
+
+        <div class="math-card">
+          <h3>3. حل العلاقات التكرارية (التعويض الخلفي ونظرية الماستر)</h3>
+          <p><strong>طريقة التعويض الخلفي (Backward Substitution):</strong> نعوض العلاقة في نفسها حتى نكتشف النمط العام ثم نصل إلى شرط التوقف الابتدائي:</p>
+          <div class="formula-block">$$M(n) = M(n-1)+1 = M(n-2)+2 = \dots = M(n-n)+n = n$$</div>
+          <div class="formula-block">$$A(n) = A(\lfloor n/2 \rfloor) + 1 \implies A(2^k) = k + 1 \implies \Theta(\log_2 n)$$</div>
+          <p><strong>نظرية الماستر (Master Theorem):</strong> لعلاقة التقسيم <bdi dir="ltr">T(n) = a·T(n/b) + f(n)</bdi> حيث <bdi dir="ltr">f(n) ∈ Θ(nᵈ)</bdi>:</p>
+          <div class="formula-block">$$T(n) \in \begin{cases} \Theta(n^d) & \text{if } a < b^d \\ \Theta(n^d \log n) & \text{if } a = b^d \\ \Theta(n^{\log_b a}) & \text{if } a > b^d \end{cases}$$</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<api-shim></api-shim>
+
+<script>
+// ==================== 1. CATALOG OF ALL 23 ALGORITHMS ====================
+const CATEGORIES = [
+  { id: 'all', label: `الكل (23)` },
+  { id: 'num', label: `عددي ومعاودة` },
+  { id: 'sort', label: `ترتيب` },
+  { id: 'search', label: `بحث` },
+  { id: 'matstr', label: `مصفوفات ونصوص` },
+  { id: 'geom', label: `هندسة حسابية` },
+  { id: 'comb', label: `مشاكل تجميعية` },
+  { id: 'graph', label: `رسوم بيانية` }
+];
+
+const ALGORITHMS = [
+  {
+    id: 'euclid', num: 1, cat: 'num', catAr: `عددي`,
+    nameAr: `خوارزمية إقليدس`, nameEn: `Euclid's GCD`,
+    summary: `إيجاد القاسم المشترك الأكبر لعددين صحيحين غير سالبين باستخدام المساواة المتكررة gcd(m, n) = gcd(n, m mod n).`,
+    code: [
+      `Algorithm Euclid(m, n)`,
+      `// Input: Two nonnegative integers m, n (not both 0)`,
+      `while n ≠ 0 do`,
+      `    r ← m mod n`,
+      `    m ← n`,
+      `    n ← r`,
+      `return m`
+    ],
+    steps: [
+      `التحقق من شرط الحلقة: طالما أن n لا يساوي صفراً نستمر في القسمة.`,
+      `حساب باقي القسمة r = m mod n.`,
+      `إحلال قيمة n محل m وقيمة الباقي r محل n.`,
+      `عندما يصبح n = 0 تكون القيمة الحالية في m هي القاسم المشترك الأكبر.`
+    ],
+    traceText: `مثال تتبع: gcd(60, 24) ← gcd(24, 12) ← gcd(12, 0) = 12 في 3 خطوات فقط.`,
+    complexity: { best: `O(1)`, avg: `O(log n)`, worst: `O(log n)`, space: `O(1)` },
+    optimizations: `تُعد أسرع من فحص الأعداد المتتالية وطريقة التحليل الأولي؛ وتزداد سرعتها عند ضمان أن m ≥ n من البداية.`,
+    inputLabel: `m, n (مفصولة بفاصلة)`, defaultInput: `60, 24`,
+    randomGen: () => {
+      const a = 20 + Math.floor(Math.random() * 90);
+      const b = 8 + Math.floor(Math.random() * 50);
+      return `${a}, ${b}`;
+    },
+    buildTrace: (str) => traceEuclid(str)
+  },
+  {
+    id: 'consec_gcd', num: 2, cat: 'num', catAr: `عددي`,
+    nameAr: `فحص الأعداد المتتالية`, nameEn: `Consecutive Integer Checking`,
+    summary: `البحث عن القاسم المشترك الأكبر بالبدء من أصغر العددين t = min(m, n) والتناقص خطوة بخطوة حتى يقبل العددان القسمة عليه.`,
+    code: [
+      `Algorithm ConsecutiveGCD(m, n)`,
+      `t ← min(m, n)`,
+      `while t > 0 do`,
+      `    if m mod t = 0 then`,
+      `        if n mod t = 0 then return t`,
+      `    t ← t - 1`
+    ],
+    steps: [
+      `تعيين t ليكون القيمة الصغرى بين m و n.`,
+      `قسمة m على t؛ إذا كان الباقي صفراً ننتقل لفحص قسمة n على t.`,
+      `إذا قسم t كلا العددين دون باقٍ نعيد t ونتوقف.`,
+      `وإلا ننقص t بمقدار 1 ونكرر الفحص.`
+    ],
+    traceText: `لإيجاد gcd(60, 24): يبدأ t=24 ← 23 ← … حتى يصل إلى 12 حيث 60%12=0 و 24%12=0.`,
+    complexity: { best: `Ω(1)`, avg: `Θ(min(m, n))`, worst: `O(min(m, n))`, space: `O(1)` },
+    optimizations: `بطيئة خطياً مقارنة بإقليدس؛ لا تعمل إذا كان أحد المدخلين صفراً ويجب استبدالها بخوارزمية إقليدس.`,
+    inputLabel: `m, n (أعداد موجبة ≤ 40 للعرض)`, defaultInput: `18, 12`,
+    randomGen: () => `${12 + Math.floor(Math.random() * 18)}, ${8 + Math.floor(Math.random() * 14)}`,
+    buildTrace: (str) => traceConsecGCD(str)
+  },
+  {
+    id: 'middle_gcd', num: 3, cat: 'num', catAr: `عددي`,
+    nameAr: `طريقة المدرسة المتوسطة`, nameEn: `Middle School GCD`,
+    summary: `تحليل كل من m و n إلى عواملهما الأولية ثم إيجاد العوامل المشتركة وضربها لحساب القاسم المشترك الأكبر.`,
+    code: [
+      `Algorithm MiddleSchoolGCD(m, n)`,
+      `F1 ← PrimeFactors(m)  // باستخدام القسمة/الغربال`,
+      `F2 ← PrimeFactors(n)`,
+      `Common ← Intersection(F1, F2)`,
+      `return Product(Common)`
+    ],
+    steps: [
+      `إيجاد التحليل إلى عوامل أولية للعدد m.`,
+      `إيجاد التحليل إلى عوامل أولية للعدد n.`,
+      `استخراج تقاطع القائمتين (العوامل المشتركة بتكرارها).`,
+      `حساب حاصل ضرب العوامل المشتركة وإعادته.`
+    ],
+    traceText: `مثال: 60 = 2×2×3×5 و 24 = 2×2×2×3 ← المشترك 2×2×3 = 12.`,
+    complexity: { best: `O(√n)`, avg: `O(√n)`, worst: `O(√n)`, space: `O(log n)` },
+    optimizations: `تعتمد كفاءتها على سرعة التحليل الأولي؛ يمكن استخدام غربال إيراتوستينس مسبقاً لتسريع استخراج الأعداد الأولية.`,
+    inputLabel: `m, n (أعداد موجبة)`, defaultInput: `60, 24`,
+    randomGen: () => {
+      const pairs = [`36, 48`, `45, 75`, `84, 30`, `54, 24`, `72, 40`];
+      return pairs[Math.floor(Math.random() * pairs.length)];
+    },
+    buildTrace: (str) => traceMiddleGCD(str)
+  },
+  {
+    id: 'sieve', num: 4, cat: 'num', catAr: `عددي`,
+    nameAr: `غربال إيراتوستينس`, nameEn: `Sieve of Eratosthenes`,
+    summary: `توليد جميع الأعداد الأولية الأصغر من أو تساوي n عبر شطب مضاعفات كل عدد أولي بدءاً من p².`,
+    code: [
+      `Algorithm Sieve(n)`,
+      `for p ← 2 to n do A[p] ← p`,
+      `for p ← 2 to ⌊√n⌋ do`,
+      `    if A[p] ≠ 0 then`,
+      `        j ← p * p`,
+      `        while j ≤ n do`,
+      `            A[j] ← 0; j ← j + p`,
+      `return non-zero elements of A`
+    ],
+    steps: [
+      `تهيئة المصفوفة A بالأعداد من 2 إلى n.`,
+      `المرور على p من 2 إلى √n؛ إذا لم يُشطب A[p] فهو أولي.`,
+      `البدء من j = p² وشطب كل مضاعفاته (j ← j + p) بتعيينها صفراً.`,
+      `الأعداد المتبقية غير الصفرية تشكل قائمة الأعداد الأولية.`
+    ],
+    traceText: `عند n=20: يشطب مضاعفات 2 (4,6,8…20) ثم مضاعفات 3 (9,12,15,18) ويتوقف لأن 5² > 20.`,
+    complexity: { best: `Θ(n log log n)`, avg: `Θ(n log log n)`, worst: `O(n log log n)`, space: `Θ(n)` },
+    optimizations: `الاكتفاء بالتكرار حتى √n، والبدء من p²، وتجاهل الأعداد الزوجية يضاعف السرعة ويخفض الذاكرة للنصف.`,
+    inputLabel: `الحد الأعلى n (بين 10 و 30)`, defaultInput: `20`,
+    randomGen: () => `${15 + Math.floor(Math.random() * 14)}`,
+    buildTrace: (str) => traceSieve(str)
+  },
+  {
+    id: 'selection_sort', num: 5, cat: 'sort', catAr: `ترتيب`,
+    nameAr: `ترتيب الاختيار`, nameEn: `Selection Sort`,
+    summary: `خوارزمية قوة غاشمة تبحث في كل دورة عن أصغر عنصر في الجزء غير المرتب وتبادله مع العنصر الأول في ذلك الجزء.`,
+    code: [
+      `Algorithm SelectionSort(A[0..n-1])`,
+      `for i ← 0 to n - 2 do`,
+      `    min ← i`,
+      `    for j ← i + 1 to n - 1 do`,
+      `        if A[j] < A[min] then min ← j`,
+      `    swap A[i] and A[min]`
+    ],
+    steps: [
+      `في الدورة i نعتبر أن العنصر A[i] هو الأصغر مبدئياً.`,
+      `نمسح بقية العناصر j من i+1 إلى n-1 للبحث عن قيمة أصغر.`,
+      `نحدث الفهرس min كلما وجدنا عنصراً أصغر من A[min].`,
+      `نبدّل بين A[i] و A[min] لتثبيت العنصر في موضعه النهائي.`
+    ],
+    traceText: `على [7, 3, 2, 5]: الدورة 0 تثبت 2 ← [2, 3, 7, 5]، الدورة 1 تثبت 3، الدورة 2 تثبت 5 ← [2, 3, 5, 7].`,
+    complexity: { best: `Θ(n²)`, avg: `Θ(n²)`, worst: `Θ(n²)`, space: `O(1) في المكان` },
+    optimizations: `عدد التبديلات لا يتجاوز n-1 (ميزة مهمة عندما تكون الكتابة مكلفة)، لكنه غير مستقر (Unstable) بصيغته القياسية.`,
+    inputLabel: `عناصر المصفوفة (مفصولة بفاصلة)`, defaultInput: `7, 3, 2, 5, 9, 4`,
+    randomGen: () => Array.from({length: 6}, () => 1 + Math.floor(Math.random() * 15)).join(`, `),
+    buildTrace: (str) => traceSelectionSort(str)
+  },
+  {
+    id: 'bubble_sort', num: 6, cat: 'sort', catAr: `ترتيب`,
+    nameAr: `الترتيب الفقاعي`, nameEn: `Bubble Sort`,
+    summary: `مقارنة العناصر المتجاورة وتبديلها إذا كانت بترتيب خاطئ، مما يدفع أكبر عنصر نحو نهاية المصفوفة في كل دورة.`,
+    code: [
+      `Algorithm BubbleSort(A[0..n-1])`,
+      `for i ← 0 to n - 2 do`,
+      `    for j ← 0 to n - 2 - i do`,
+      `        if A[j+1] < A[j] then`,
+      `            swap A[j] and A[j+1]`
+    ],
+    steps: [
+      `البدء بمقارنة كل زوج متجاور A[j] و A[j+1].`,
+      `إذا كان A[j+1] < A[j] نجري تبديلاً بينهما.`,
+      `بنهاية كل دورة i يستقر أكبر عنصر في الموقع n-1-i.`,
+      `يتقلص نطاق المقارنة بمقدار عنصر واحد في كل دورة تالية.`
+    ],
+    traceText: `في المصفوفة [5, 3, 8, 2]: الدورة الأولى تدفع 8 إلى النهاية [3, 5, 2, 8].`,
+    complexity: { best: `Θ(n²) / Θ(n) محسّن`, avg: `Θ(n²)`, worst: `Θ(n²)`, space: `O(1) في المكان` },
+    optimizations: `إضافة علم swapped للتوقف مبكراً إذا لم يحدث أي تبديل في دورة كاملة يجعل أفضل حالة Θ(n) ومستقرة.`,
+    inputLabel: `عناصر المصفوفة`, defaultInput: `5, 3, 8, 2, 6, 1`,
+    randomGen: () => Array.from({length: 6}, () => 1 + Math.floor(Math.random() * 15)).join(`, `),
+    buildTrace: (str) => traceBubbleSort(str)
+  },
+  {
+    id: 'seq_search', num: 7, cat: 'search', catAr: `بحث`,
+    nameAr: `البحث التسلسلي والمعزز بالحارس`, nameEn: `Sequential Search & Sentinel`,
+    summary: `فحص عناصر المصفوفة واحداً تلو الآخر، ومع التحسين بالحارس (Sentinel) نضع مفتاح البحث K في نهاية المصفوفة لتقليل فحوصات الحدود.`,
+    code: [
+      `Algorithm SequentialSearch2(A[0..n-1], K)`,
+      `A[n] ← K  // وضع الحارس في النهاية`,
+      `i ← 0`,
+      `while A[i] ≠ K do`,
+      `    i ← i + 1`,
+      `if i < n then return i`,
+      `else return -1`
+    ],
+    steps: [
+      `إضافة مفتاح البحث K كعنصر حارس في الموقع A[n].`,
+      `بدء المؤشر i عند الفهرس 0.`,
+      `التقدم خطوة بخطوة طالما A[i] ≠ K دون الحاجة لفحص i < n داخل الحلقة.`,
+      `بعد الخروج: إذا كان i < n فقد وُجد المفتاح، وإلا فالنتيجة -1.`
+    ],
+    traceText: `للبحث عن 8 في [4, 9, 2, 8, 5]: نضع 8 في A[5]، يتوقف المؤشر عند i=3 < 5 فيرجع 3.`,
+    complexity: { best: `Θ(1)`, avg: `Θ(n)`, worst: `Θ(n)`, space: `O(1)` },
+    optimizations: `الحارس يُلغي نصف المقارنات في الحلقة. وإذا كانت المصفوفة مرتبة يمكن التوقف بمجرد أن يتجاوز العنصر قيمة K.`,
+    inputLabel: `المصفوفة ; المفتاح (مثال: 4,9,2,8,5 ; 8)`, defaultInput: `4, 9, 2, 8, 5 ; 8`,
+    randomGen: () => {
+      const arr = Array.from({length: 6}, () => 1 + Math.floor(Math.random() * 18));
+      const k = Math.random() > 0.35 ? arr[Math.floor(Math.random() * arr.length)] : 99;
+      return `${arr.join(`, `)} ; ${k}`;
+    },
+    buildTrace: (str) => traceSeqSearch(str)
+  },
+  {
+    id: 'binary_search', num: 8, cat: 'search', catAr: `بحث`,
+    nameAr: `البحث الثنائي`, nameEn: `Binary Search`,
+    summary: `خوارزمية تقسيم وتغلب للبحث في مصفوفة مرتبة عبر مقارنة المفتاح بعنصر المنتصف واستبعاد نصف المجال في كل خطوة.`,
+    code: [
+      `Algorithm BinarySearch(A[0..n-1], K)`,
+      `l ← 0; r ← n - 1`,
+      `while l ≤ r do`,
+      `    m ← ⌊(l + r) / 2⌋`,
+      `    if K = A[m] then return m`,
+      `    else if K < A[m] then r ← m - 1`,
+      `    else l ← m + 1`,
+      `return -1`
+    ],
+    steps: [
+      `تحديد حدود البحث: اليسار l=0 واليمين r=n-1.`,
+      `حساب فهرس المنتصف m = ⌊(l+r)/2⌋.`,
+      `إذا طابق A[m] المفتاح K نرجع m فوراً؛ وإذا كان K أصغر نضيق النطاق لليسار (r=m-1)، وإلا لليمين (l=m+1).`,
+      `إذا تقاطع المؤشران (l > r) فالمفتاح غير موجود.`
+    ],
+    traceText: `في [2, 5, 8, 12, 16, 23, 38] للبحث عن 23: m=3(12) ← l=4, m=5(23) ← نجاح!`,
+    complexity: { best: `Θ(1)`, avg: `Θ(log n)`, worst: `O(log n)`, space: `O(1)` },
+    optimizations: `استخدام m = l + ⌊(r-l)/2⌋ يمنع فيضان الأعداد الصحيحة. البحث الاستيفائي (Interpolation) أسرع للتوزيع المنتظم.`,
+    inputLabel: `مصفوفة مرتبة ; المفتاح`, defaultInput: `2, 5, 8, 12, 16, 23, 38 ; 23`,
+    randomGen: () => {
+      const s = new Set();
+      while (s.size < 7) s.add(2 + Math.floor(Math.random() * 40));
+      const arr = [...s].sort((a,b) => a - b);
+      const k = Math.random() > 0.25 ? arr[Math.floor(Math.random() * arr.length)] : 17;
+      return `${arr.join(`, `)} ; ${k}`;
+    },
+    buildTrace: (str) => traceBinarySearch(str)
+  },
+  {
+    id: 'max_element', num: 9, cat: 'matstr', catAr: `مصفوفات ونصوص`,
+    nameAr: `إيجاد العنصر الأكبر`, nameEn: `Max Element`,
+    summary: `مسح خطي لمصفوفة لتحديد أكبر قيمة فيها، ويُستخدم كمثال قياسي لتحليل الحلقات غير التكرارية في الفصل الثاني.`,
+    code: [
+      `Algorithm MaxElement(A[0..n-1])`,
+      `maxval ← A[0]`,
+      `for i ← 1 to n - 1 do`,
+      `    if A[i] > maxval then`,
+      `        maxval ← A[i]`,
+      `return maxval`
+    ],
+    steps: [
+      `افتراض أن العنصر الأول A[0] هو الأكبر مبدئياً.`,
+      `التكرار على الفهارس i من 1 إلى n-1.`,
+      `العملية الأساسية هي المقارنة A[i] > maxval، وتحدث في كل دورة.`,
+      `تحديث maxval عند وجود قيمة أكبر ثم إرجاع النتيجة.`
+    ],
+    traceText: `للمصفوفة [3, 9, 4, 12, 7]: عدد المقارنات ثابت دائماً ويساوي C(n) = n - 1 = 4.`,
+    complexity: { best: `Θ(n)`, avg: `Θ(n)`, worst: `Θ(n)`, space: `O(1)` },
+    optimizations: `هذه الخوارزمية مثلى (Optimal) للمصفوفات غير المرتبة لأنه لا يمكن الجزم بالأكبر دون فحص جميع العناصر n.`,
+    inputLabel: `عناصر المصفوفة`, defaultInput: `3, 9, 4, 12, 7, 5`,
+    randomGen: () => Array.from({length: 6}, () => 1 + Math.floor(Math.random() * 20)).join(`, `),
+    buildTrace: (str) => traceMaxElement(str)
+  },
+  {
+    id: 'unique_elements', num: 10, cat: 'matstr', catAr: `مصفوفات ونصوص`,
+    nameAr: `فرادة العناصر`, nameEn: `Element Uniqueness`,
+    summary: `فحص ما إذا كانت جميع عناصر المصفوفة متميزة (غير مكررة) عبر مقارنة كل زوج ممكن من العناصر.`,
+    code: [
+      `Algorithm UniqueElements(A[0..n-1])`,
+      `for i ← 0 to n - 2 do`,
+      `    for j ← i + 1 to n - 1 do`,
+      `        if A[i] = A[j] then`,
+      `            return false`,
+      `return true`
+    ],
+    steps: [
+      `اختيار العنصر A[i] في الحلقة الخارجية.`,
+      `مقارنته بكل عنصر يليه A[j] حيث j ≥ i+1.`,
+      `إذا وُجد تطابق A[i] = A[j] نرجع false فوراً (أفضل حالة عند تكرار أول عنصرين).`,
+      `إذا انتهت جميع الأزواج دون تطابق فالعناصر فريدة (أسوأ حالة n(n-1)/2 مقارنة).`
+    ],
+    traceText: `في [4, 7, 2, 7, 9]: يتوقف عند (i=1, j=3) لأن A[1] = A[3] = 7.`,
+    complexity: { best: `Ω(1)`, avg: `Θ(n²)`, worst: `Θ(n²)`, space: `O(1)` },
+    optimizations: `بترتيب المصفوفة أولاً (Presorting) بزمن O(n log n) يصبح فحص العناصر المتجاورة O(n)، أو استخدام جدول تجزئة بمتوسط O(n).`,
+    inputLabel: `عناصر المصفوفة`, defaultInput: `4, 7, 2, 7, 9`,
+    randomGen: () => Array.from({length: 5}, () => 1 + Math.floor(Math.random() * 9)).join(`, `),
+    buildTrace: (str) => traceUnique(str)
+  },
+  {
+    id: 'matrix_mult', num: 11, cat: 'matstr', catAr: `مصفوفات ونصوص`,
+    nameAr: `ضرب المصفوفات`, nameEn: `Matrix Multiplication`,
+    summary: `حساب حاصل ضرب مصفوفتين مربعتين A و B من الرتبة n×n عبر ثلاث حلقات متداخلة لحساب كل خلية C[i,j].`,
+    code: [
+      `Algorithm MatrixMultiplication(A, B, n)`,
+      `for i ← 0 to n - 1 do`,
+      `    for j ← 0 to n - 1 do`,
+      `        C[i, j] ← 0`,
+      `        for k ← 0 to n - 1 do`,
+      `            C[i, j] ← C[i, j] + A[i, k] * B[k, j]`,
+      `return C`
+    ],
+    steps: [
+      `اختيار الصف i من المصفوفة A والعمود j من المصفوفة B.`,
+      `تصفير المجمع C[i, j] قبل بدء الضرب الداخلي.`,
+      `تنفيذ الجداء النقطي عبر المؤشر k من 0 إلى n-1 (العملية الأساسية هي الضرب).`,
+      `إجمالي عمليات الضرب يساوي n³ بدقة.`
+    ],
+    traceText: `لمصفوفتين 2×2: تُحسب 4 خلايا، وكل خلية تحتاج 2 عملية ضرب بإجمالي 2³ = 8 عمليات ضرب.`,
+    complexity: { best: `Θ(n³)`, avg: `Θ(n³)`, worst: `Θ(n³)`, space: `Θ(n²)` },
+    optimizations: `خوارزمية شتراسن (Strassen) بتقنية فرّق تسد تخفض الأس إلى Θ(n^2.807) بتقليل عمليات الضرب من 8 إلى 7 لكل كتلة 2×2.`,
+    inputLabel: `حجم المصفوفة n (2 أو 3)`, defaultInput: `2`,
+    randomGen: () => `${Math.random() > 0.5 ? 2 : 3}`,
+    buildTrace: (str) => traceMatrixMult(str)
+  },
+  {
+    id: 'binary_iter', num: 12, cat: 'num', catAr: `عددي`,
+    nameAr: `عد الخانات الثنائية - تكراري`, nameEn: `Binary Digit Counting (Iterative)`,
+    summary: `حساب عدد البتات اللازمة لتمثيل عدد صحيح موجب n في النظام الثنائي باستخدام القسمة المتكررة على 2.`,
+    code: [
+      `Algorithm Binary(n)`,
+      `count ← 1`,
+      `while n > 1 do`,
+      `    count ← count + 1`,
+      `    n ← ⌊n / 2⌋`,
+      `return count`
+    ],
+    steps: [
+      `تهيئة العداد count = 1 لأن أي عدد موجب يحتاج خانة واحدة على الأقل.`,
+      `طالما n > 1، نزيد العداد بمقدار 1.`,
+      `نقسم n صحيحاً على 2 (إزاحة لليمين).`,
+      `عدد التكرارات يساوي ⌊log₂ n⌋.`
+    ],
+    traceText: `للعدد 13 (1101 بالثنائي): 13 ← 6 ← 3 ← 1، فيرتفع العداد من 1 إلى 4 خانات.`,
+    complexity: { best: `Θ(log n)`, avg: `Θ(log n)`, worst: `Θ(log n)`, space: `O(1)` },
+    optimizations: `مقارنة بالنسخة المعاودة (BinRec) توفر هذه النسخة مساحة المكدس وتعمل بذاكرة O(1).`,
+    inputLabel: `العدد الصحيح الموجب n`, defaultInput: `13`,
+    randomGen: () => `${5 + Math.floor(Math.random() * 60)}`,
+    buildTrace: (str) => traceBinaryIter(str)
+  },
+  {
+    id: 'bin_rec', num: 13, cat: 'num', catAr: `عددي ومعاودة`,
+    nameAr: `عد الخانات الثنائية - معاود`, nameEn: `BinRec`,
+    summary: `النسخة المعاودة لحساب عدد الخانات الثنائية، وتحل علاقتها التكرارية A(n) = A(⌊n/2⌋) + 1 بالتعويض الخلفي.`,
+    code: [
+      `Algorithm BinRec(n)`,
+      `if n = 1 then return 1`,
+      `else return BinRec(⌊n / 2⌋) + 1`
+    ],
+    steps: [
+      `حالة الأساس: إذا كان n = 1 نعيد 1 ولا ننفذ أي عملية جمع.`,
+      `في الحالة العامة نستدعي BinRec(⌊n/2⌋) ونضيف 1 للنتيجة.`,
+      `العلاقة التكرارية لعمليات الجمع هي A(n) = A(⌊n/2⌋) + 1 و A(1) = 0.`,
+      `بالحل بالتعويض الخلفي عند n = 2^k نحصل على A(n) = log₂ n.`
+    ],
+    traceText: `BinRec(13) ← BinRec(6)+1 ← BinRec(3)+2 ← BinRec(1)+3 = 4.`,
+    complexity: { best: `Θ(log n)`, avg: `Θ(log n)`, worst: `Θ(log n)`, space: `Θ(log n) مكدس` },
+    optimizations: `تحويلها إلى حلقة تكرارية يزيل عبء مكدس الاستدعاءات مع الإبقاء على التعقيد الزمني Θ(log n).`,
+    inputLabel: `العدد الصحيح الموجب n`, defaultInput: `13`,
+    randomGen: () => `${5 + Math.floor(Math.random() * 60)}`,
+    buildTrace: (str) => traceBinRec(str)
+  },
+  {
+    id: 'rec_fact', num: 14, cat: 'num', catAr: `عددي ومعاودة`,
+    nameAr: `المضروب المعاود`, nameEn: `Recursive Factorial`,
+    summary: `حساب !n بالتعريف المعاود F(n) = F(n-1) × n، وهو المثال المرجعي لتطبيق التعويض الخلفي على M(n) = M(n-1) + 1.`,
+    code: [
+      `Algorithm F(n)`,
+      `if n = 0 then return 1`,
+      `else return F(n - 1) * n`
+    ],
+    steps: [
+      `حالة الأساس: عند n = 0 نعيد 1 بدون أي عملية ضرب (M(0) = 0).`,
+      `لأي n > 0 نستدعي F(n-1) ثم نضرب الناتج في n.`,
+      `العلاقة التكرارية لعمليات الضرب: M(n) = M(n-1) + 1.`,
+      `بالتعويض الخلفي: M(n) = M(n-2)+2 = … = M(0)+n = n.`
+    ],
+    traceText: `لحساب F(5): يبني المكدس حتى F(0)=1 ثم يضرب راجعاً 1×1×2×3×4×5 = 120.`,
+    complexity: { best: `Θ(n)`, avg: `Θ(n)`, worst: `Θ(n)`, space: `Θ(n) مكدس` },
+    optimizations: `الحساب التكراري يحقق n عملية ضرب نفسها دون استهلاك O(n) من ذاكرة المكدس.`,
+    inputLabel: `العدد n (بين 0 و 7)`, defaultInput: `5`,
+    randomGen: () => `${3 + Math.floor(Math.random() * 5)}`,
+    buildTrace: (str) => traceFactorial(str)
+  },
+  {
+    id: 'string_match', num: 15, cat: 'matstr', catAr: `مصفوفات ونصوص`,
+    nameAr: `مطابقة السلاسل القوة الغاشمة`, nameEn: `Brute Force String Match`,
+    summary: `محاذاة النمط P (بطول m) على النص T (بطول n) ومقارنة الأحرف من اليسار لليمين، والإزاحة بموضع واحد عند أي عدم تطابق.`,
+    code: [
+      `Algorithm BruteForceStringMatch(T[0..n-1], P[0..m-1])`,
+      `for i ← 0 to n - m do`,
+      `    j ← 0`,
+      `    while j < m and P[j] = T[i + j] do`,
+      `        j ← j + 1`,
+      `    if j = m then return i`,
+      `return -1`
+    ],
+    steps: [
+      `تحديد موضع البداية i من 0 حتى n - m.`,
+      `مقارنة أحرف النمط P[j] مع T[i+j] بدءاً من j = 0.`,
+      `عند فشل المقارنة يتوقف المسح وننتقل للمحاذاة التالية i+1.`,
+      `إذا وصل j إلى m فقد وُجد النمط عند الفهرس i.`
+    ],
+    traceText: `البحث عن "NOT" في "NOBODY_NOTICED": تفشل المحاذاة عند 0..6 وتنجح عند i = 7.`,
+    complexity: { best: `Ω(m)`, avg: `Θ(n)`, worst: `O(mn)`, space: `O(1)` },
+    optimizations: `خوارزميات هورسبول (Horspool) وبوير-مور وKMP تتفادى إعادة مقارنة الأحرف وتقفز مسافات أكبر عند عدم التطابق.`,
+    inputLabel: `النص ; النمط`, defaultInput: `NOBODY_NOTICED ; NOT`,
+    randomGen: () => {
+      const samples = [`ALGORITHMS_RULE ; RUL`, `ABABCABABD ; ABABD`, `DATA_SCIENCE ; SCI`];
+      return samples[Math.floor(Math.random() * samples.length)];
+    },
+    buildTrace: (str) => traceStringMatch(str)
+  },
+  {
+    id: 'closest_pair', num: 16, cat: 'geom', catAr: `هندسة حسابية`,
+    nameAr: `أقرب زوج نقاط`, nameEn: `Closest-Pair Brute Force`,
+    summary: `إيجاد أقرب نقطتين في المستوى الديكارتي بحساب مربع المسافة الإقليدية بين كل زوج من النقاط واختيار الأصغر.`,
+    code: [
+      `Algorithm BruteForceClosestPair(P[0..n-1])`,
+      `d ← ∞`,
+      `for i ← 0 to n - 2 do`,
+      `    for j ← i + 1 to n - 1 do`,
+      `        dist ← (x_i - x_j)² + (y_i - y_j)²`,
+      `        if dist < d then d ← dist; pair ← (i, j)`,
+      `return pair, √d`
+    ],
+    steps: [
+      `تهيئة أقل مسافة d لتكون قيمة لا نهائية.`,
+      `المرور على جميع الأزواج المتميزة (i, j) حيث i < j.`,
+      `حساب مربع المسافة دون الجذر التربيعي لتفادي العمليات المكلفة.`,
+      `تحديث الزوج الأقرب كلما كانت المسافة الجديدة أصغر.`
+    ],
+    traceText: `لـ 5 نقاط: يتم فحص 5×4/2 = 10 أزواج، وتؤخذ القيمة الصغرى مع أخذ الجذر التربيعي في النهاية فقط.`,
+    complexity: { best: `Θ(n²)`, avg: `Θ(n²)`, worst: `Θ(n²)`, space: `O(1)` },
+    optimizations: `تقنية فرّق تسد (Divide & Conquer) تحل المسألة بزمن Θ(n log n) عبر فرز النقاط حسب الإحداثيات وفحص شريط المنتصف.`,
+    inputLabel: `نقاط (x,y) مفصولة بفاصلة منقوطة`, defaultInput: `2,3 ; 8,7 ; 4,4 ; 9,2 ; 5,8`,
+    randomGen: () => Array.from({length: 5}, () => `${1+Math.floor(Math.random()*9)},${1+Math.floor(Math.random()*9)}`).join(` ; `),
+    buildTrace: (str) => traceClosestPair(str)
+  },
+  {
+    id: 'convex_hull', num: 17, cat: 'geom', catAr: `هندسة حسابية`,
+    nameAr: `الغلاف المحدب`, nameEn: `Convex Hull (Brute Force)`,
+    summary: `إيجاد أصغر مضلع محدب يحوي جميع النقاط عبر اختبار كل قطعة مستقيمة بين نقطتين: تكون ضلعاً في الغلاف إذا وقعت بقية النقاط في جهة واحدة منها.`,
+    code: [
+      `Algorithm BruteForceConvexHull(P[0..n-1])`,
+      `for i ← 0 to n - 2 do`,
+      `    for j ← i + 1 to n - 1 do`,
+      `        // Line ax + by = c passing through P[i], P[j]`,
+      `        check sign of (ax_k + by_k - c) for all k`,
+      `        if all points lie on one side then`,
+      `            add segment (P[i], P[j]) to Hull`
+    ],
+    steps: [
+      `اختيار زوج من النقاط (P[i], P[j]) لتشكيل مستقيم ax + by = c.`,
+      `حساب إشارة ax_k + by_k - c لكل نقطة أخرى P[k].`,
+      `إذا اتفقت جميع النقاط في الإشارة (كلها ≥ 0 أو كلها ≤ 0) فإن القطعة (P[i], P[j]) تنتمي لحدود الغلاف.`,
+      `تكرار الفحص لجميع الأزواج حتى يكتمل المضلع المحدب.`
+    ],
+    traceText: `لـ n نقطة توجد n(n-1)/2 قطعة محتملة، وفحص كل قطعة يمر بـ n-2 نقطة ← تعقيد تكعيبي O(n³).`,
+    complexity: { best: `Θ(n³)`, avg: `Θ(n³)`, worst: `O(n³)`, space: `O(n)` },
+    optimizations: `خوارزمية QuickHull أو Graham Scan تخفض الزمن إلى O(n log n) في المتوسط وأسوأ الحالات.`,
+    inputLabel: `نقاط (x,y) مفصولة بـ ;`, defaultInput: `1,4 ; 3,8 ; 6,9 ; 9,5 ; 7,1 ; 2,2 ; 5,5`,
+    randomGen: () => Array.from({length: 6}, () => `${1+Math.floor(Math.random()*9)},${1+Math.floor(Math.random()*9)}`).join(` ; `),
+    buildTrace: (str) => traceConvexHull(str)
+  },
+  {
+    id: 'tsp', num: 18, cat: 'comb', catAr: `مشاكل تجميعية`,
+    nameAr: `مسألة البائع المتجول`, nameEn: `Travelling Salesman Problem (TSP)`,
+    summary: `البحث الشامل عن أقصر دورة هاميلتونية تمر بجميع المدن مرة واحدة بالضبط وتعود لنقطة البداية.`,
+    code: [
+      `Algorithm ExhaustiveTSP(Graph G, start=a)`,
+      `bestCost ← ∞`,
+      `for each permutation π of remaining (n-1) vertices do`,
+      `    tour ← [a] + π + [a]`,
+      `    cost ← sum of edge weights in tour`,
+      `    if cost < bestCost then bestCost ← cost; bestTour ← tour`,
+      `return bestTour, bestCost`
+    ],
+    steps: [
+      `تثبيت مدينة البداية (مثلاً a) لتفادي التكرار الدائري.`,
+      `توليد جميع التباديل الممكنة للمدن المتبقية وعددها (n-1)! (أو النصف مع التماثل).`,
+      `حساب التكلفة الإجمالية لكل دورة مغلقة ومقارنتها بأفضل تكلفة حالية.`,
+      `إرجاع الدورة ذات التكلفة الدنيا بعد فحص كل الاحتمالات.`
+    ],
+    traceText: `في الرسم الرباعي (a,b,c,d): من أصل 6 دورات، تحقق a→b→c→d→a و a→d→c→b→a أقل تكلفة = 17.`,
+    complexity: { best: `Θ((n-1)!)`, avg: `Θ((n-1)!)`, worst: `Θ((n-1)!)`, space: `O(n)` },
+    optimizations: `تطبيق التقسيم والتحديد (Branch & Bound) والبرمجة الديناميكية (Held-Karp بـ O(n²2ⁿ)) أو الخوارزميات التقريبية.`,
+    inputLabel: `أوزان أضلاع 4 مدن (ab,ac,ad,bc,bd,cd)`, defaultInput: `2, 8, 5, 3, 4, 7`,
+    randomGen: () => Array.from({length: 6}, () => 1 + Math.floor(Math.random() * 9)).join(`, `),
+    buildTrace: (str) => traceTSP(str)
+  },
+  {
+    id: 'knapsack', num: 19, cat: 'comb', catAr: `مشاكل تجميعية`,
+    nameAr: `مسألة حقيبة الظهر`, nameEn: `0/1 Knapsack (Exhaustive Search)`,
+    summary: `توليد جميع المجموعات الجزئية الممكنة من n عنصراً (2ⁿ مجموعة)، واستبعاد التي تتجاوز السعة W، واختيار الأعلى قيمة.`,
+    code: [
+      `Algorithm ExhaustiveKnapsack(w[1..n], v[1..n], W)`,
+      `bestVal ← 0; bestSet ← ∅`,
+      `for each subset S ⊆ {1..n} do`,
+      `    totalW ← sum of w[i] in S`,
+      `    totalV ← sum of v[i] in S`,
+      `    if totalW ≤ W and totalV > bestVal then`,
+      `        bestVal ← totalV; bestSet ← S`,
+      `return bestSet, bestVal`
+    ],
+    steps: [
+      `توليد المجموعات الجزئية الـ 2ⁿ باستخدام قناع ثنائي من 0 إلى 2ⁿ-1.`,
+      `لكل مجموعة نحسب الوزن الكلي والقيمة الكلية.`,
+      `إذا كان الوزن الكلي ≤ السعة W تُعد المجموعة مقبولة (Feasible) ونقارن قيمتها بأفضل قيمة.`,
+      `عند الانتهاء نعلن المجموعة الأكثر ربحاً.`
+    ],
+    traceText: `من الشرائح (W=16): العناصر (w:2,5,10,5 / v:20,30,50,10) ← المجموعة {2,3} تعطي وزن 15 وقيمة 80$.`,
+    complexity: { best: `Θ(2ⁿ)`, avg: `Θ(2ⁿ)`, worst: `Θ(2ⁿ)`, space: `O(n)` },
+    optimizations: `البرمجة الديناميكية تحل المسألة بزمن شبه متعدد حدود Θ(nW)، بينما الجشع يعطي حلاً مثالياً في النسخة الكسرية فقط.`,
+    inputLabel: `السعة W ; أوزان ; قيم`, defaultInput: `16 ; 2,5,10,5 ; 20,30,50,10`,
+    randomGen: () => `15 ; ${Array.from({length:4},()=>2+Math.floor(Math.random()*8)).join(`,`)} ; ${Array.from({length:4},()=>10+10*Math.floor(Math.random()*5)).join(`,`)}`,
+    buildTrace: (str) => traceKnapsack(str)
+  },
+  {
+    id: 'assignment', num: 20, cat: 'comb', catAr: `مشاكل تجميعية`,
+    nameAr: `مسألة التعيين`, nameEn: `Assignment Problem`,
+    summary: `تعيين n أشخاص لـ n وظائف (شخص لكل وظيفة) بأقل تكلفة إجمالية عبر فحص جميع التبديلات الممكنة n!.`,
+    code: [
+      `Algorithm ExhaustiveAssignment(C[0..n-1, 0..n-1])`,
+      `minCost ← ∞`,
+      `for each permutation π of {0..n-1} do`,
+      `    cost ← sum_{i=0}^{n-1} C[i, π[i]]`,
+      `    if cost < minCost then`,
+      `        minCost ← cost; best ← π`,
+      `return best, minCost`
+    ],
+    steps: [
+      `تمثيل كل تعيين ممكن كتبديلة π لأرقام الوظائف.`,
+      `حساب مجموع التكاليف C[i, π[i]] لكل شخص مع الوظيفة المخصصة له.`,
+      `تتبع التبديلة التي تحقق أقل مجموع تكاليف.`,
+      `عدد التبديلات المفحوصة يساوي n! (24 تبديلة عند n=4).`
+    ],
+    traceText: `في مصفوفة الشرائح (4×4): التعيين الأمثل هو <2, 1, 3, 4> بتكلفة 2+6+1+4 = 13.`,
+    complexity: { best: `Θ(n!)`, avg: `Θ(n!)`, worst: `Θ(n!)`, space: `O(n)` },
+    optimizations: `الطريقة المجرية (Hungarian Algorithm) تحل مسألة التعيين بزمن كثير الحدود O(n³).`,
+    inputLabel: `حجم التعيين (3 أو 4 للمثال القياسي)`, defaultInput: `4`,
+    randomGen: () => `${Math.random() > 0.4 ? 4 : 3}`,
+    buildTrace: (str) => traceAssignment(str)
+  },
+  {
+    id: 'dfs', num: 21, cat: 'graph', catAr: `رسوم بيانية`,
+    nameAr: `البحث في العمق أولاً`, nameEn: `Depth-First Search (DFS)`,
+    summary: `اجتياز الرسم البياني بالتعمق قدر الإمكان في مسار واحد باستخدام المكدس (Stack) والتراجع عند الوصول إلى طريق مسدود.`,
+    code: [
+      `Algorithm DFS(G, start)`,
+      `mark all vertices unvisited; push(S, start)`,
+      `while S is not empty do`,
+      `    v ← pop(S)`,
+      `    if v is unvisited then`,
+      `        mark v visited`,
+      `        for each neighbor u of v do push(S, u)`
+    ],
+    steps: [
+      `البدء من العقدة الجذرية ووضعها في المكدس (LIFO).`,
+      `إخراج العقدة العليا v؛ إذا لم تُزر نعلّمها كمُزارة.`,
+      `إدراج جيران v غير المُزارين في المكدس للتعمق فيهم أولاً.`,
+      `الاستمرار بالتراجع عند الطرق المسدودة حتى إفراغ المكدس.`
+    ],
+    traceText: `يُستخدم DFS لفحص ترابط الرسم البياني واكتشاف الدورات عبر الحواف الخلفية (Back edges).`,
+    complexity: { best: `Θ(|V|+|E|)`, avg: `Θ(|V|+|E|)`, worst: `Θ(|V|+|E|) قائمة مجاورة`, space: `O(|V|)` },
+    optimizations: `التمثيل بقائمة المجاورة يحقق Θ(|V|+|E|)، بينما مصفوفة المجاورة تتطلب Θ(|V|²).`,
+    inputLabel: `عقدة البداية (0 إلى 6)`, defaultInput: `0`,
+    randomGen: () => `${Math.floor(Math.random() * 7)}`,
+    buildTrace: (str) => traceGraphSearch(str, 'dfs')
+  },
+  {
+    id: 'bfs', num: 22, cat: 'graph', catAr: `رسوم بيانية`,
+    nameAr: `البحث في العرض أولاً`, nameEn: `Breadth-First Search (BFS)`,
+    summary: `اجتياز الرسم البياني طبقة تلو الأخرى باستخدام الطابور (Queue - FIFO) لزيارة جميع الجيران المباشرين قبل الانتقال للمستوى الأبعد.`,
+    code: [
+      `Algorithm BFS(G, start)`,
+      `mark start visited; enqueue(Q, start)`,
+      `while Q is not empty do`,
+      `    v ← dequeue(Q)`,
+      `    for each unvisited neighbor u of v do`,
+      `        mark u visited`,
+      `        enqueue(Q, u)`
+    ],
+    steps: [
+      `تعليم عقدة البداية كمُزارة وإضافتها إلى الطابور (FIFO).`,
+      `سحب العقدة v من مقدمة الطابور.`,
+      `زيارة جميع جيران v غير المُزارين بالترتيب وإدراجهم في نهاية الطابور.`,
+      `تضمن الآلية اكتشاف أقصر مسار (بعدد الحواف) من عقدة البداية.`
+    ],
+    traceText: `البدء من 0 يزور الطبقة {1, 2, 3} أولاً ثم أبناء 1، ثم أبناء 2، وهكذا طبقة بطبقة.`,
+    complexity: { best: `Θ(|V|+|E|)`, avg: `Θ(|V|+|E|)`, worst: `Θ(|V|+|E|) قائمة مجاورة`, space: `O(|V|)` },
+    optimizations: `استخدام مصفوفة منطقية للزيارة عند الإدراج في الطابور يمنع تكرار إدراج العقدة نفسها في الدورات.`,
+    inputLabel: `عقدة البداية (0 إلى 6)`, defaultInput: `0`,
+    randomGen: () => `${Math.floor(Math.random() * 7)}`,
+    buildTrace: (str) => traceGraphSearch(str, 'bfs')
+  },
+  {
+    id: 'enigma', num: 23, cat: 'matstr', catAr: `مصفوفات ونصوص`,
+    nameAr: `فحص تماثل المصفوفة (Enigma)`, nameEn: `Matrix Symmetry Check`,
+    summary: `خوارزمية من تمارين الفصل الثاني تتحقق مما إذا كانت المصفوفة المربعة متماثلة حول قطرها الرئيسي (A[i, j] = A[j, i]).`,
+    code: [
+      `Algorithm Enigma(A[0..n-1, 0..n-1])`,
+      `for i ← 0 to n - 2 do`,
+      `    for j ← i + 1 to n - 1 do`,
+      `        if A[i, j] ≠ A[j, i] then`,
+      `            return false`,
+      `return true`
+    ],
+    steps: [
+      `نكتفي بفحص المثلث العلوي فوق القطر الرئيسي (j ≥ i+1) دون الحاجة لفحص القطر أو المثلث السفلي.`,
+      `مقارنة كل عنصر A[i, j] بنظيره A[j, i].`,
+      `عند أول اختلاف نعيد false (ليست متماثلة).`,
+      `إذا تطابقت جميع الأزواج المثلثية نعيد true (أسوأ حالة n(n-1)/2 مقارنة).`
+    ],
+    traceText: `لمصفوفة 3×3: تفحص 3 أزواج فقط: (0,1) مع (1,0)، و(0,2) مع (2,0)، و(1,2) مع (2,1).`,
+    complexity: { best: `Ω(1)`, avg: `Θ(n²)`, worst: `Θ(n²)`, space: `O(1)` },
+    optimizations: `حصر الحلقة الداخلية في j ← i+1 إلى n-1 يختصر عدد المقارنات إلى النصف مقارنة بفحص المصفوفة كاملة.`,
+    inputLabel: `نوع المثال (sym متماثلة / asym غير متماثلة)`, defaultInput: `sym`,
+    randomGen: () => (Math.random() > 0.5 ? `sym` : `asym`),
+    buildTrace: (str) => traceEnigma(str)
+  }
+];
+
+// ==================== 2. APP STATE ====================
+const state = {
+  activeId: 'euclid',
+  category: 'all',
+  search: '',
+  theme: 'light',
+  doneIds: [],
+  notes: {},
+  frames: [],
+  frameIdx: 0,
+  playing: false,
+  timer: null,
+  speed: 700
+};
+
+// ==================== 3. TRACE BUILDERS ====================
+function parseNums(str, fallback) {
+  const arr = (str || '').split(/[,;\s]+/).map(Number).filter(n => !isNaN(n));
+  return arr.length ? arr : fallback;
+}
+
+function traceEuclid(str) {
+  const nums = parseNums(str, [60, 24]).map(x => Math.max(0, Math.floor(Math.abs(x))));
+  let m = nums[0] ?? 60, n = nums[1] ?? 24;
+  if (m === 0 && n === 0) m = 12;
+  const frames = [];
+  const hist = [];
+  frames.push({ line: 1, vars: { m, n, r: '—' }, note: `البدء بالمدخلين m = ${m} و n = ${n}.`, viz: { type: 'gcd', m, n, hist: [...hist], mode: 'euclid' } });
+  while (n !== 0) {
+    frames.push({ line: 3, vars: { m, n, r: '—' }, note: `الشرط n ≠ 0 متحقق (${n} ≠ 0).`, viz: { type: 'gcd', m, n, hist: [...hist], mode: 'euclid' } });
+    const r = m % n;
+    frames.push({ line: 4, vars: { m, n, r }, note: `حساب الباقي: r = ${m} mod ${n} = ${r}.`, viz: { type: 'gcd', m, n, r, hist: [...hist], mode: 'euclid' } });
+    hist.push(`gcd(${m}, ${n}) → r=${r}`);
+    m = n;
+    n = r;
+    frames.push({ line: 6, vars: { m, n, r }, note: `تحديث: m ← ${m} و n ← ${n}.`, viz: { type: 'gcd', m, n, r, hist: [...hist], mode: 'euclid' } });
+  }
+  frames.push({ line: 7, vars: { m, n, gcd: m }, note: `توقف الحلقة لأن n = 0. النتيجة: gcd = ${m}.`, viz: { type: 'gcd', m, n, done: m, hist: [...hist], mode: 'euclid' } });
+  return frames;
+}
+
+function traceConsecGCD(str) {
+  const nums = parseNums(str, [18, 12]).map(x => Math.max(1, Math.min(60, Math.floor(Math.abs(x)))));
+  const m = nums[0] || 18, n = nums[1] || 12;
+  let t = Math.min(m, n);
+  const frames = [];
+  frames.push({ line: 2, vars: { m, n, t }, note: `تعيين t = min(${m}, ${n}) = ${t}.`, viz: { type: 'gcd', m, n, t, hist: [], mode: 'consec' } });
+  const hist = [];
+  while (t > 0) {
+    const r1 = m % t;
+    frames.push({ line: 4, vars: { m, n, t, 'm%t': r1 }, note: `فحص ${m} mod ${t} = ${r1}.`, viz: { type: 'gcd', m, n, t, hist: [...hist], mode: 'consec' } });
+    if (r1 === 0) {
+      const r2 = n % t;
+      frames.push({ line: 5, vars: { m, n, t, 'm%t': 0, 'n%t': r2 }, note: `فحص ${n} mod ${t} = ${r2}.`, viz: { type: 'gcd', m, n, t, hist: [...hist], mode: 'consec' } });
+      if (r2 === 0) {
+        frames.push({ line: 5, vars: { m, n, t, gcd: t }, note: `تقبل القسمة على كليهما! النتيجة t = ${t}.`, viz: { type: 'gcd', m, n, t, done: t, hist: [...hist], mode: 'consec' } });
+        break;
+      }
+    }
+    hist.push(`t=${t} ✗`);
+    t--;
+    frames.push({ line: 6, vars: { m, n, t }, note: `إنقاص t إلى ${t}.`, viz: { type: 'gcd', m, n, t, hist: [...hist.slice(-6)], mode: 'consec' } });
+  }
+  return frames;
+}
+
+function factorize(x) {
+  const f = [];
+  let d = 2, v = x;
+  while (v > 1 && d * d <= v) {
+    while (v % d === 0) { f.push(d); v /= d; }
+    d++;
+  }
+  if (v > 1) f.push(v);
+  return f;
+}
+
+function traceMiddleGCD(str) {
+  const nums = parseNums(str, [60, 24]).map(x => Math.max(2, Math.min(999, Math.floor(Math.abs(x)))));
+  const m = nums[0] || 60, n = nums[1] || 24;
+  const f1 = factorize(m), f2 = factorize(n);
+  const common = [];
+  const f2Copy = [...f2];
+  f1.forEach(p => {
+    const idx = f2Copy.indexOf(p);
+    if (idx !== -1) { common.push(p); f2Copy.splice(idx, 1); }
+  });
+  const gcd = common.reduce((a, b) => a * b, 1);
+  return [
+    { line: 2, vars: { m, n, F1: f1.join('×') }, note: `تحليل ${m} إلى عوامله الأولية: ${f1.join(' × ')}.`, viz: { type: 'gcd', m, n, hist: [`F1(${m}) = ${f1.join(' × ')}`], mode: 'middle' } },
+    { line: 3, vars: { m, n, F1: f1.join('×'), F2: f2.join('×') }, note: `تحليل ${n} إلى عوامله الأولية: ${f2.join(' × ')}.`, viz: { type: 'gcd', m, n, hist: [`F1(${m}) = ${f1.join(' × ')}`, `F2(${n}) = ${f2.join(' × ')}`], mode: 'middle' } },
+    { line: 4, vars: { Common: common.length ? common.join('×') : '1' }, note: `استخراج العوامل المشتركة: ${common.length ? common.join(' × ') : 'لا يوجد سوى 1'}.`, viz: { type: 'gcd', m, n, hist: [`F1: ${f1.join('×')}`, `F2: ${f2.join('×')}`, `المشترك: ${common.join('×') || 1}`], mode: 'middle' } },
+    { line: 5, vars: { gcd }, note: `حاصل ضرب العوامل المشتركة = ${gcd}.`, viz: { type: 'gcd', m, n, done: gcd, hist: [`F1: ${f1.join('×')}`, `F2: ${f2.join('×')}`, `gcd = ${gcd}`], mode: 'middle' } }
+  ];
+}
+
+function traceSieve(str) {
+  const n = Math.max(10, Math.min(30, parseNums(str, [20])[0] || 20));
+  const A = {};
+  for (let p = 2; p <= n; p++) A[p] = p;
+  const frames = [];
+  frames.push({ line: 2, vars: { n, p: '—', j: '—' }, note: `تهيئة الجدول بالأعداد من 2 إلى ${n}.`, viz: { type: 'sieve', n, A: {...A}, p: 0, j: 0 } });
+  for (let p = 2; p * p <= n; p++) {
+    frames.push({ line: 4, vars: { n, p, 'A[p]': A[p] }, note: `فحص العدد p = ${p}: ${A[p] !== 0 ? 'أولي (غير مشطوب)' : 'مشطوب مسبقاً'}.`, viz: { type: 'sieve', n, A: {...A}, p, j: 0 } });
+    if (A[p] !== 0) {
+      let j = p * p;
+      while (j <= n) {
+        A[j] = 0;
+        frames.push({ line: 7, vars: { n, p, j }, note: `شطب المضاعف j = ${j} (من مضاعفات ${p}).`, viz: { type: 'sieve', n, A: {...A}, p, j } });
+        j += p;
+      }
+    }
+  }
+  const primes = Object.values(A).filter(v => v !== 0);
+  frames.push({ line: 8, vars: { n, count: primes.length }, note: `اكتمل الغربال! الأعداد الأولية هي: ${primes.join('، ')}.`, viz: { type: 'sieve', n, A: {...A}, p: 0, j: 0, done: true } });
+  return frames;
+}
+
+function traceSelectionSort(str) {
+  const A = parseNums(str, [7, 3, 2, 5, 9, 4]).slice(0, 10);
+  const n = A.length;
+  const frames = [{ line: 1, vars: { n, i: '—', min: '—', j: '—' }, note: `المصفوفة الابتدائية (${n} عناصر).`, viz: { type: 'array', A: [...A], sorted: [] } }];
+  const sorted = [];
+  for (let i = 0; i <= n - 2; i++) {
+    let min = i;
+    frames.push({ line: 3, vars: { i, min, 'A[min]': A[min] }, note: `الدورة i=${i}: نفترض أن الأصغر هو A[${i}] = ${A[i]}.`, viz: { type: 'array', A: [...A], i, min, sorted: [...sorted] } });
+    for (let j = i + 1; j <= n - 1; j++) {
+      frames.push({ line: 5, vars: { i, j, min, 'A[j]': A[j], 'A[min]': A[min] }, note: `مقارنة A[${j}]=${A[j]} مع A[${min}]=${A[min]}.`, viz: { type: 'array', A: [...A], i, j, min, sorted: [...sorted] } });
+      if (A[j] < A[min]) {
+        min = j;
+        frames.push({ line: 5, vars: { i, j, min, 'A[min]': A[min] }, note: `تحديث الأصغر: min ← ${min} (القيمة ${A[min]}).`, viz: { type: 'array', A: [...A], i, j, min, sorted: [...sorted] } });
+      }
+    }
+    [A[i], A[min]] = [A[min], A[i]];
+    sorted.push(i);
+    frames.push({ line: 6, vars: { i, min }, note: `تبديل A[${i}] مع A[${min}] وتثبيت الموضع ${i}.`, viz: { type: 'array', A: [...A], swap: [i, min], sorted: [...sorted] } });
+  }
+  sorted.push(n - 1);
+  frames.push({ line: 6, vars: { result: 'Sorted' }, note: `اكتمل ترتيب الاختيار: [${A.join(', ')}].`, viz: { type: 'array', A: [...A], sorted: [...sorted] } });
+  return frames;
+}
+
+function traceBubbleSort(str) {
+  const A = parseNums(str, [5, 3, 8, 2, 6, 1]).slice(0, 10);
+  const n = A.length;
+  const frames = [{ line: 1, vars: { n, i: '—', j: '—' }, note: `المصفوفة الابتدائية (${n} عناصر).`, viz: { type: 'array', A: [...A], sorted: [] } }];
+  const sorted = [];
+  for (let i = 0; i <= n - 2; i++) {
+    for (let j = 0; j <= n - 2 - i; j++) {
+      frames.push({ line: 4, vars: { i, j, 'A[j]': A[j], 'A[j+1]': A[j+1] }, note: `مقارنة المتجاورين A[${j}]=${A[j]} و A[${j+1}]=${A[j+1]}.`, viz: { type: 'array', A: [...A], i: j, j: j+1, sorted: [...sorted] } });
+      if (A[j + 1] < A[j]) {
+        [A[j], A[j + 1]] = [A[j + 1], A[j]];
+        frames.push({ line: 5, vars: { i, j, swap: `${j}↔${j+1}` }, note: `تبديل A[${j}] و A[${j+1}] لأن ${A[j]} < ${A[j+1]}.`, viz: { type: 'array', A: [...A], swap: [j, j+1], sorted: [...sorted] } });
+      }
+    }
+    sorted.push(n - 1 - i);
+  }
+  sorted.push(0);
+  frames.push({ line: 5, vars: { result: 'Sorted' }, note: `اكتمل الترتيب الفقاعي: [${A.join(', ')}].`, viz: { type: 'array', A: [...A], sorted: [...sorted] } });
+  return frames;
+}
+
+function traceSeqSearch(str) {
+  const parts = (str || '').split(';');
+  const A = parseNums(parts[0], [4, 9, 2, 8, 5]).slice(0, 9);
+  const K = parseNums(parts[1], [8])[0] ?? 8;
+  const n = A.length;
+  const Asent = [...A, K];
+  const frames = [{ line: 2, vars: { n, K, i: 0 }, note: `إضافة الحارس K = ${K} في النهاية A[${n}].`, viz: { type: 'array', A: [...Asent], sentinel: n } }];
+  let i = 0;
+  while (Asent[i] !== K) {
+    frames.push({ line: 4, vars: { i, 'A[i]': Asent[i], K }, note: `فحص A[${i}] = ${Asent[i]} ≠ ${K}، نتابع.`, viz: { type: 'array', A: [...Asent], i, sentinel: n } });
+    i++;
+  }
+  frames.push({ line: 4, vars: { i, 'A[i]': Asent[i], K }, note: `توقف عند i = ${i} لأن A[${i}] = ${K}.`, viz: { type: 'array', A: [...Asent], i, sentinel: n } });
+  if (i < n) {
+    frames.push({ line: 6, vars: { found: i }, note: `بما أن ${i} < ${n}، المفتاح موجود في الفهرس ${i}.`, viz: { type: 'array', A: [...Asent], found: i, sentinel: n } });
+  } else {
+    frames.push({ line: 7, vars: { found: -1 }, note: `المؤشر وصل للحارس (i = ${n})، إذن المفتاح غير موجود (-1).`, viz: { type: 'array', A: [...Asent], sentinel: n } });
+  }
+  return frames;
+}
+
+function traceBinarySearch(str) {
+  const parts = (str || '').split(';');
+  const A = parseNums(parts[0], [2, 5, 8, 12, 16, 23, 38]).slice(0, 10).sort((a, b) => a - b);
+  const K = parseNums(parts[1], [23])[0] ?? 23;
+  let l = 0, r = A.length - 1;
+  const frames = [{ line: 2, vars: { l, r, K }, note: `تهيئة حدود البحث: l = 0, r = ${r} للبحث عن K = ${K}.`, viz: { type: 'array', A: [...A], l, r } }];
+  while (l <= r) {
+    const m = Math.floor((l + r) / 2);
+    frames.push({ line: 4, vars: { l, r, m, 'A[m]': A[m], K }, note: `المنتصف m = ⌊(${l}+${r})/2⌋ = ${m}، القيمة A[${m}] = ${A[m]}.`, viz: { type: 'array', A: [...A], l, r, min: m } });
+    if (K === A[m]) {
+      frames.push({ line: 5, vars: { m, found: m }, note: `تطابق! K = A[${m}] = ${K}. نُرجع الفهرس ${m}.`, viz: { type: 'array', A: [...A], found: m } });
+      return frames;
+    } else if (K < A[m]) {
+      r = m - 1;
+      frames.push({ line: 6, vars: { l, r, m, K }, note: `لأن ${K} < ${A[m]}، نحصر البحث يساراً: r ← ${r}.`, viz: { type: 'array', A: [...A], l, r } });
+    } else {
+      l = m + 1;
+      frames.push({ line: 7, vars: { l, r, m, K }, note: `لأن ${K} > ${A[m]}، نحصر البحث يميناً: l ← ${l}.`, viz: { type: 'array', A: [...A], l, r } });
+    }
+  }
+  frames.push({ line: 8, vars: { l, r, found: -1 }, note: `تجاوز l > r؛ المفتاح ${K} غير موجود (-1).`, viz: { type: 'array', A: [...A] } });
+  return frames;
+}
+
+function traceMaxElement(str) {
+  const A = parseNums(str, [3, 9, 4, 12, 7, 5]).slice(0, 10);
+  let maxval = A[0], maxIdx = 0;
+  const frames = [{ line: 2, vars: { maxval, i: 0 }, note: `افتراض maxval = A[0] = ${maxval}.`, viz: { type: 'array', A: [...A], min: 0 } }];
+  for (let i = 1; i < A.length; i++) {
+    frames.push({ line: 4, vars: { i, 'A[i]': A[i], maxval }, note: `مقارنة A[${i}]=${A[i]} > maxval=${maxval}.`, viz: { type: 'array', A: [...A], j: i, min: maxIdx } });
+    if (A[i] > maxval) {
+      maxval = A[i]; maxIdx = i;
+      frames.push({ line: 5, vars: { i, maxval }, note: `تحديث أكبر قيمة: maxval ← ${maxval}.`, viz: { type: 'array', A: [...A], j: i, min: maxIdx } });
+    }
+  }
+  frames.push({ line: 6, vars: { maxval, comparisons: A.length - 1 }, note: `اكتمل المسح! أكبر عنصر هو ${maxval} بعد ${A.length - 1} مقارنة.`, viz: { type: 'array', A: [...A], found: maxIdx } });
+  return frames;
+}
+
+function traceUnique(str) {
+  const A = parseNums(str, [4, 7, 2, 7, 9]).slice(0, 8);
+  const frames = [{ line: 1, vars: { n: A.length }, note: `فحص فرادة ${A.length} عناصر.`, viz: { type: 'array', A: [...A] } }];
+  for (let i = 0; i <= A.length - 2; i++) {
+    for (let j = i + 1; j <= A.length - 1; j++) {
+      frames.push({ line: 4, vars: { i, j, 'A[i]': A[i], 'A[j]': A[j] }, note: `مقارنة A[${i}]=${A[i]} مع A[${j}]=${A[j]}.`, viz: { type: 'array', A: [...A], i, j } });
+      if (A[i] === A[j]) {
+        frames.push({ line: 5, vars: { i, j, result: 'false' }, note: `تطابق مكرر عند (${i}, ${j})! النتيجة false.`, viz: { type: 'array', A: [...A], swap: [i, j] } });
+        return frames;
+      }
+    }
+  }
+  frames.push({ line: 6, vars: { result: 'true' }, note: `جميع العناصر فريدة (true).`, viz: { type: 'array', A: [...A], sorted: A.map((_, idx) => idx) } });
+  return frames;
+}
+
+function traceMatrixMult(str) {
+  const n = parseNums(str, [2])[0] === 3 ? 3 : 2;
+  const A = Array.from({length: n}, () => Array.from({length: n}, () => 1 + Math.floor(Math.random() * 4)));
+  const B = Array.from({length: n}, () => Array.from({length: n}, () => 1 + Math.floor(Math.random() * 4)));
+  const C = Array.from({length: n}, () => Array(n).fill(0));
+  const cloneM = M => M.map(r => [...r]);
+  const frames = [{ line: 1, vars: { n, mults: 0 }, note: `ضرب مصفوفتين ${n}×${n}.`, viz: { type: 'matrix2', A: cloneM(A), B: cloneM(B), C: cloneM(C) } }];
+  let mults = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      C[i][j] = 0;
+      for (let k = 0; k < n; k++) {
+        C[i][j] += A[i][k] * B[k][j];
+        mults++;
+        frames.push({
+          line: 6,
+          vars: { i, j, k, term: `${A[i][k]}×${B[k][j]}`, 'C[i,j]': C[i][j], mults },
+          note: `C[${i},${j}] += A[${i},${k}](${A[i][k]}) × B[${k},${j}](${B[k][j]}) = ${C[i][j]}.`,
+          viz: { type: 'matrix2', A: cloneM(A), B: cloneM(B), C: cloneM(C), hiA: [i, k], hiB: [k, j], hiC: [i, j] }
+        });
+      }
+    }
+  }
+  frames.push({ line: 7, vars: { totalMults: mults }, note: `اكتمل الضرب بعد ${mults} = ${n}³ عملية ضرب.`, viz: { type: 'matrix2', A: cloneM(A), B: cloneM(B), C: cloneM(C) } });
+  return frames;
+}
+
+function traceBinaryIter(str) {
+  let n = Math.max(1, Math.min(255, Math.floor(parseNums(str, [13])[0] || 13)));
+  const orig = n;
+  let count = 1;
+  const frames = [{ line: 2, vars: { n, count, bin: orig.toString(2) }, note: `العدد ${orig} (ثنائياً ${orig.toString(2)})؛ نبدأ count = 1.`, viz: { type: 'bits', orig, n, count, stack: [`n=${n}, count=1`] } }];
+  while (n > 1) {
+    count++;
+    n = Math.floor(n / 2);
+    frames.push({ line: 5, vars: { n, count }, note: `زيادة العداد إلى ${count} وقسمة n على 2 ← ${n}.`, viz: { type: 'bits', orig, n, count, stack: [...frames[frames.length-1].viz.stack, `n=${n}, count=${count}`] } });
+  }
+  frames.push({ line: 6, vars: { digits: count }, note: `توقف لأن n = 1. عدد الخانات الثنائية = ${count}.`, viz: { type: 'bits', orig, n, count, done: true, stack: frames[frames.length-1].viz.stack } });
+  return frames;
+}
+
+function traceBinRec(str) {
+  const orig = Math.max(1, Math.min(255, Math.floor(parseNums(str, [13])[0] || 13)));
+  const frames = [];
+  const stack = [];
+  let adds = 0;
+  function rec(v) {
+    stack.push(`BinRec(${v})`);
+    frames.push({ line: 1, vars: { n: v, depth: stack.length, adds }, note: `استدعاء BinRec(${v}).`, viz: { type: 'bits', orig, n: v, count: stack.length, stack: [...stack] } });
+    if (v === 1) {
+      frames.push({ line: 2, vars: { n: 1, ret: 1, adds }, note: `حالة الأساس n=1 ← إرجاع 1 دون جمع.`, viz: { type: 'bits', orig, n: 1, count: 1, stack: [...stack] } });
+      stack.pop();
+      return 1;
+    }
+    const sub = rec(Math.floor(v / 2));
+    adds++;
+    const res = sub + 1;
+    frames.push({ line: 3, vars: { n: v, ret: res, adds }, note: `العودة إلى BinRec(${v}) = ${sub} + 1 = ${res}.`, viz: { type: 'bits', orig, n: v, count: res, stack: [...stack] } });
+    stack.pop();
+    return res;
+  }
+  const ans = rec(orig);
+  frames.push({ line: 3, vars: { result: ans, totalAdds: adds }, note: `النتيجة النهائية: ${ans} خانات (بـ ${adds} عملية جمع).`, viz: { type: 'bits', orig, n: orig, count: ans, done: true, stack: [`النتيجة = ${ans}`] } });
+  return frames;
+}
+
+function traceFactorial(str) {
+  const orig = Math.max(0, Math.min(7, Math.floor(parseNums(str, [5])[0] ?? 5)));
+  const frames = [];
+  const stack = [];
+  let mults = 0;
+  function fac(v) {
+    stack.push(`F(${v})`);
+    frames.push({ line: 1, vars: { n: v, depth: stack.length, mults }, note: `استدعاء F(${v}).`, viz: { type: 'bits', orig, n: v, count: stack.length, stack: [...stack], isFact: true } });
+    if (v === 0) {
+      frames.push({ line: 2, vars: { n: 0, ret: 1, mults }, note: `حالة الأساس F(0) = 1 (صفر ضرب).`, viz: { type: 'bits', orig, n: 0, count: 1, stack: [...stack], isFact: true } });
+      stack.pop();
+      return 1;
+    }
+    const sub = fac(v - 1);
+    mults++;
+    const res = sub * v;
+    frames.push({ line: 3, vars: { n: v, ret: res, mults }, note: `F(${v}) = ${sub} × ${v} = ${res}.`, viz: { type: 'bits', orig, n: v, count: res, stack: [...stack], isFact: true } });
+    stack.pop();
+    return res;
+  }
+  const ans = fac(orig);
+  frames.push({ line: 3, vars: { result: ans, totalMults: mults }, note: `المضروب ${orig}! = ${ans} (بـ ${mults} عملية ضرب).`, viz: { type: 'bits', orig, n: orig, count: ans, done: true, stack: [`${orig}! = ${ans}`], isFact: true } });
+  return frames;
+}
+
+function traceStringMatch(str) {
+  const parts = (str || '').split(';');
+  const T = (parts[0] || 'NOBODY_NOTICED').trim().slice(0, 18);
+  const P = (parts[1] || 'NOT').trim().slice(0, 8);
+  const n = T.length, m = P.length;
+  const frames = [{ line: 1, vars: { n, m, i: 0, j: 0 }, note: `البحث عن النمط "${P}" في النص "${T}".`, viz: { type: 'string', T, P, i: 0, j: -1 } }];
+  for (let i = 0; i <= n - m; i++) {
+    let j = 0;
+    while (j < m && P[j] === T[i + j]) {
+      frames.push({ line: 4, vars: { i, j, 'T[i+j]': T[i+j], 'P[j]': P[j] }, note: `تطابق عند i=${i}, j=${j}: '${T[i+j]}' = '${P[j]}'.`, viz: { type: 'string', T, P, i, j, match: true } });
+      j++;
+    }
+    if (j === m) {
+      frames.push({ line: 6, vars: { foundAt: i }, note: `نجاح! النمط كامل موجود بدءاً من الفهرس ${i}.`, viz: { type: 'string', T, P, i, j: m-1, found: true } });
+      return frames;
+    } else {
+      frames.push({ line: 4, vars: { i, j, 'T[i+j]': T[i+j], 'P[j]': P[j] }, note: `عدم تطابق عند i=${i}, j=${j}: '${T[i+j]}' ≠ '${P[j]}'. إزاحة لليمين.`, viz: { type: 'string', T, P, i, j, match: false } });
+    }
+  }
+  frames.push({ line: 7, vars: { foundAt: -1 }, note: `لم يُعثر على النمط في النص (-1).`, viz: { type: 'string', T, P, i: -1, j: -1 } });
+  return frames;
+}
+
+function parsePoints(str, def) {
+  const pts = (str || '').split(';').map(p => {
+    const [x, y] = p.split(',').map(Number);
+    return (!isNaN(x) && !isNaN(y)) ? { x, y } : null;
+  }).filter(Boolean);
+  return pts.length >= 3 ? pts.slice(0, 8) : def;
+}
+
+function traceClosestPair(str) {
+  const pts = parsePoints(str, [{x:2,y:3},{x:8,y:7},{x:4,y:4},{x:9,y:2},{x:5,y:8}]);
+  let bestD = Infinity, bestPair = [0, 1];
+  const frames = [{ line: 2, vars: { n: pts.length, minDist: '∞' }, note: `بدء فحص أقرب نقطتين بين ${pts.length} نقاط.`, viz: { type: 'geom', pts } }];
+  for (let i = 0; i < pts.length - 1; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const d2 = (pts[i].x - pts[j].x)**2 + (pts[i].y - pts[j].y)**2;
+      const d = Math.sqrt(d2).toFixed(2);
+      if (d2 < bestD) { bestD = d2; bestPair = [i, j]; }
+      frames.push({
+        line: 5,
+        vars: { pair: `P${i}-P${j}`, dist2: d2.toFixed(1), bestDist: Math.sqrt(bestD).toFixed(2) },
+        note: `المسافة بين P${i} و P${j} هي ${d}؛ الأقرب حتى الآن (${bestPair[0]}, ${bestPair[1]}).`,
+        viz: { type: 'geom', pts, curr: [i, j], bestPair }
+      });
+    }
+  }
+  frames.push({ line: 7, vars: { bestPair: `P${bestPair[0]}-P${bestPair[1]}`, minDist: Math.sqrt(bestD).toFixed(2) }, note: `أقرب زوج هو (P${bestPair[0]}, P${bestPair[1]}) بمسافة ${Math.sqrt(bestD).toFixed(2)}.`, viz: { type: 'geom', pts, bestPair } });
+  return frames;
+}
+
+function traceConvexHull(str) {
+  const pts = parsePoints(str, [{x:1,y:4},{x:3,y:8},{x:6,y:9},{x:9,y:5},{x:7,y:1},{x:2,y:2},{x:5,y:5}]);
+  const hullEdges = [];
+  const frames = [{ line: 1, vars: { n: pts.length, edges: 0 }, note: `بدء بناء الغلاف المحدب لـ ${pts.length} نقاط.`, viz: { type: 'geom', pts, hullEdges: [] } }];
+  for (let i = 0; i < pts.length - 1; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[j].y - pts[i].y;
+      const b = pts[i].x - pts[j].x;
+      const c = pts[i].x * pts[j].y - pts[i].y * pts[j].x;
+      let pos = 0, neg = 0;
+      for (let k = 0; k < pts.length; k++) {
+        if (k === i || k === j) continue;
+        const val = a * pts[k].x + b * pts[k].y - c;
+        if (val > 1e-6) pos++;
+        else if (val < -1e-6) neg++;
+      }
+      const isEdge = (pos === 0 || neg === 0);
+      if (isEdge) hullEdges.push([i, j]);
+      frames.push({
+        line: 6,
+        vars: { seg: `P${i}-P${j}`, pos, neg, hull: isEdge ? 'نعم' : 'لا' },
+        note: `فحص القطعة P${i}-P${j}: ${isEdge ? 'كل النقاط في جهة واحدة ← ضلع في الغلاف!' : 'نقاط على الجانبين ← ليست ضلعاً.'}`,
+        viz: { type: 'geom', pts, curr: [i, j], hullEdges: [...hullEdges] }
+      });
+    }
+  }
+  frames.push({ line: 7, vars: { totalHullEdges: hullEdges.length }, note: `اكتمل الغلاف المحدب بـ ${hullEdges.length} أضلاع.`, viz: { type: 'geom', pts, hullEdges: [...hullEdges] } });
+  return frames;
+}
+
+function traceTSP(str) {
+  const w = parseNums(str, [2, 8, 5, 3, 4, 7]);
+  while (w.length < 6) w.push(5);
+  const labels = ['a','b','c','d'];
+  const W = {
+    '0-1': w[0], '1-0': w[0], '0-2': w[1], '2-0': w[1], '0-3': w[2], '3-0': w[2],
+    '1-2': w[3], '2-1': w[3], '1-3': w[4], '3-1': w[4], '2-3': w[5], '3-2': w[5]
+  };
+  const perms = [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]];
+  let bestCost = Infinity, bestTour = [];
+  const frames = [{ line: 2, vars: { bestCost: '∞' }, note: `تثبيت المدينة a وفحص الـ 6 دورات الممكنة.`, viz: { type: 'tsp', W, labels } }];
+  perms.forEach(p => {
+    const tour = [0, ...p, 0];
+    let cost = 0;
+    for (let k = 0; k < 4; k++) cost += W[`${tour[k]}-${tour[k+1]}`];
+    if (cost < bestCost) { bestCost = cost; bestTour = tour; }
+    const tourStr = tour.map(x => labels[x]).join('→');
+    frames.push({
+      line: 6,
+      vars: { tour: tourStr, cost, bestCost },
+      note: `الدورة ${tourStr} بتكلفة ${cost} (الأفضل حالياً ${bestCost}).`,
+      viz: { type: 'tsp', W, labels, tour, bestTour }
+    });
+  });
+  frames.push({ line: 7, vars: { bestTour: bestTour.map(x => labels[x]).join('→'), bestCost }, note: `أقصر دورة هي ${bestTour.map(x => labels[x]).join('→')} بتكلفة ${bestCost}.`, viz: { type: 'tsp', W, labels, tour: bestTour, bestTour } });
+  return frames;
+}
+
+function traceKnapsack(str) {
+  const parts = (str || '').split(';');
+  const W = parseNums(parts[0], [16])[0] || 16;
+  const ws = parseNums(parts[1], [2, 5, 10, 5]).slice(0, 4);
+  const vs = parseNums(parts[2], [20, 30, 50, 10]).slice(0, 4);
+  const n = Math.min(ws.length, vs.length);
+  let bestV = 0, bestS = '∅';
+  const rows = [];
+  const frames = [{ line: 2, vars: { W, subsets: 2**n, bestV: 0 }, note: `سعة الحقيبة W=${W}، سنفحص ${2**n} مجموعة جزئية.`, viz: { type: 'table', headers: ['المجموعة','الوزن','القيمة','الحالة'], rows: [] } }];
+  for (let mask = 1; mask < (1 << n); mask++) {
+    let tw = 0, tv = 0, items = [];
+    for (let i = 0; i < n; i++) {
+      if (mask & (1 << i)) { tw += ws[i]; tv += vs[i]; items.push(i + 1); }
+    }
+    const ok = tw <= W;
+    if (ok && tv > bestV) { bestV = tv; bestS = `{${items.join(',')}}`; }
+    rows.push([`{${items.join(',')}}`, `${tw}`, ok ? `$${tv}` : 'غير مقبولة', ok ? (tv === bestV ? 'الأفضل ★' : 'مقبولة') : 'تجاوزت W']);
+    frames.push({
+      line: 6,
+      vars: { subset: `{${items.join(',')}}`, weight: tw, value: tv, bestV },
+      note: `المجموعة {${items.join(',')}}: الوزن ${tw}، ${ok ? `القيمة $${tv}` : `غير مقبولة (> ${W})`}.`,
+      viz: { type: 'table', headers: ['المجموعة','الوزن','القيمة','الحالة'], rows: rows.slice(-8) }
+    });
+  }
+  frames.push({ line: 8, vars: { bestSet: bestS, bestValue: `$${bestV}` }, note: `أفضل حل هو ${bestS} بقيمة إجمالية $${bestV}.`, viz: { type: 'table', headers: ['المجموعة','الوزن','القيمة','الحالة'], rows: rows.slice(-8) } });
+  return frames;
+}
+
+function traceAssignment(str) {
+  const n = parseNums(str, [4])[0] === 3 ? 3 : 4;
+  const C = n === 4
+    ? [[9,2,7,8],[6,4,3,7],[5,8,1,8],[7,6,9,4]]
+    : [[9,2,7],[6,4,3],[5,8,1]];
+  function getPerms(arr) {
+    if (arr.length <= 1) return [arr];
+    const res = [];
+    arr.forEach((v, idx) => {
+      const rest = arr.filter((_, i) => i !== idx);
+      getPerms(rest).forEach(p => res.push([v, ...p]));
+    });
+    return res;
+  }
+  const perms = getPerms(Array.from({length: n}, (_, i) => i));
+  let minCost = Infinity, bestP = [];
+  const frames = [{ line: 2, vars: { n, totalPerms: perms.length, minCost: '∞' }, note: `مصفوفة تكاليف ${n}×${n} بعدد ${perms.length} تعيين محتمل.`, viz: { type: 'matrix1', M: C } }];
+  const stepSkip = perms.length > 8 ? 2 : 1;
+  perms.forEach((p, idx) => {
+    const cost = p.reduce((s, col, row) => s + C[row][col], 0);
+    if (cost < minCost) { minCost = cost; bestP = p; }
+    if (idx % stepSkip === 0 || cost === minCost) {
+      frames.push({
+        line: 5,
+        vars: { perm: `<${p.map(x=>x+1).join(',')}>`, cost, minCost },
+        note: `التعيين <${p.map(x=>x+1).join(', ')}> بتكلفة ${cost} (الأدنى ${minCost}).`,
+        viz: { type: 'matrix1', M: C, picks: p }
+      });
+    }
+  });
+  frames.push({ line: 7, vars: { best: `<${bestP.map(x=>x+1).join(',')}>`, minCost }, note: `أفضل تعيين هو <${bestP.map(x=>x+1).join(', ')}> بتكلفة ${minCost}.`, viz: { type: 'matrix1', M: C, picks: bestP } });
+  return frames;
+}
+
+function traceGraphSearch(str, mode) {
+  const start = Math.max(0, Math.min(6, Math.floor(parseNums(str, [0])[0] || 0)));
+  const adj = [
+    [1, 2, 3],
+    [0, 4, 5],
+    [0, 6],
+    [0, 6],
+    [1],
+    [1],
+    [2, 3]
+  ];
+  const visited = new Set();
+  const order = [];
+  const treeEdges = [];
+  const frames = [];
+  if (mode === 'bfs') {
+    const q = [start];
+    visited.add(start);
+    frames.push({ line: 2, vars: { start, queue: q.join(','), visited: start }, note: `تعليم ${start} كمزارة وإدراجها في الطابور.`, viz: { type: 'graph', adj, visited: [...visited], curr: start, order: [...order], treeEdges: [...treeEdges] } });
+    while (q.length) {
+      const v = q.shift();
+      order.push(v);
+      frames.push({ line: 4, vars: { v, queue: q.join(',') || 'فارغ', order: order.join('→') }, note: `سحب العقدة ${v} من الطابور وزيارة جيرانها.`, viz: { type: 'graph', adj, visited: [...visited], curr: v, order: [...order], treeEdges: [...treeEdges] } });
+      for (const u of adj[v]) {
+        if (!visited.has(u)) {
+          visited.add(u);
+          q.push(u);
+          treeEdges.push([v, u]);
+          frames.push({ line: 7, vars: { v, neighbor: u, queue: q.join(',') }, note: `زيارة الجار ${u} وإضافته للطابور.`, viz: { type: 'graph', adj, visited: [...visited], curr: u, order: [...order], treeEdges: [...treeEdges] } });
+        }
+      }
+    }
+  } else {
+    const s = [start];
+    const parent = {};
+    frames.push({ line: 2, vars: { start, stack: s.join(',') }, note: `دفع العقدة ${start} إلى المكدس.`, viz: { type: 'graph', adj, visited: [], curr: start, order: [], treeEdges: [] } });
+    while (s.length) {
+      const v = s.pop();
+      if (!visited.has(v)) {
+        visited.add(v);
+        order.push(v);
+        if (parent[v] !== undefined) treeEdges.push([parent[v], v]);
+        frames.push({ line: 6, vars: { v, stack: s.join(',') || 'فارغ', order: order.join('→') }, note: `زيارة العقدة ${v} ودفع جيرانها غير المزارين.`, viz: { type: 'graph', adj, visited: [...visited], curr: v, order: [...order], treeEdges: [...treeEdges] } });
+        for (let k = adj[v].length - 1; k >= 0; k--) {
+          const u = adj[v][k];
+          if (!visited.has(u)) { s.push(u); parent[u] = v; }
+        }
+      }
+    }
+  }
+  frames.push({ line: 7, vars: { order: order.join(' → ') }, note: `اكتمل الاجتياز! الترتيب: ${order.join(' → ')}.`, viz: { type: 'graph', adj, visited: [...visited], order: [...order], treeEdges: [...treeEdges] } });
+  return frames;
+}
+
+function traceEnigma(str) {
+  const sym = (str || '').trim().toLowerCase() !== 'asym';
+  const M = sym
+    ? [[1, 4, 7], [4, 2, 5], [7, 5, 9]]
+    : [[1, 4, 7], [4, 2, 8], [7, 5, 9]];
+  const n = M.length;
+  const frames = [{ line: 1, vars: { n, type: sym ? 'متماثلة' : 'غير متماثلة' }, note: `فحص تماثل مصفوفة ${n}×${n} حول القطر الرئيسي.`, viz: { type: 'matrix1', M } }];
+  for (let i = 0; i <= n - 2; i++) {
+    for (let j = i + 1; j <= n - 1; j++) {
+      const eq = M[i][j] === M[j][i];
+      frames.push({
+        line: 4,
+        vars: { i, j, 'A[i,j]': M[i][j], 'A[j,i]': M[j][i], match: eq ? '✓' : '✗' },
+        note: `مقارنة A[${i},${j}]=${M[i][j]} مع A[${j},${i}]=${M[j][i]}.`,
+        viz: { type: 'matrix1', M, pair: [[i, j], [j, i]], bad: !eq }
+      });
+      if (!eq) {
+        frames.push({ line: 5, vars: { result: 'false' }, note: `عدم تطابق! المصفوفة غير متماثلة (false).`, viz: { type: 'matrix1', M, pair: [[i, j], [j, i]], bad: true } });
+        return frames;
+      }
+    }
+  }
+  frames.push({ line: 6, vars: { result: 'true' }, note: `تطابقت جميع العناصر المثلثية ← المصفوفة متماثلة (true).`, viz: { type: 'matrix1', M } });
+  return frames;
+}
+
+// ==================== 4. SVG VISUALIZER RENDERER ====================
+function getCssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function renderSVG(viz) {
+  const stage = document.getElementById('svg-stage');
+  if (!stage || !viz) return;
+  const cPrimary = getCssVar('--primary');
+  const cOnPrimary = getCssVar('--on-primary');
+  const cPos = getCssVar('--positive');
+  const cErr = getCssVar('--error');
+  const cOnErr = getCssVar('--on-error');
+  const cWarn = getCssVar('--data-2');
+  const cText = getCssVar('--on-surface');
+  const cMuted = getCssVar('--on-surface-variant');
+  const cSurface = getCssVar('--surface-container');
+  const cBorder = getCssVar('--outline-variant');
+  const cBg = getCssVar('--background');
+
+  let inner = '';
+  const W = 640, H = 290;
+
+  if (viz.type === 'array') {
+    const A = viz.A;
+    const maxV = Math.max(...A, 1);
+    const barW = Math.min(54, Math.floor((W - 60) / A.length) - 8);
+    const startX = (W - (A.length * (barW + 8) - 8)) / 2;
+    A.forEach((v, idx) => {
+      const bh = Math.max(24, Math.round((v / maxV) * 165));
+      const x = startX + idx * (barW + 8);
+      const y = 220 - bh;
+      let fill = cSurface, stroke = cBorder, txt = cText;
+      if (viz.found === idx || (viz.sorted && viz.sorted.includes(idx))) { fill = cPos; txt = cOnPrimary; }
+      else if (viz.swap && viz.swap.includes(idx)) { fill = cErr; txt = cOnErr; }
+      else if (viz.min === idx) { fill = cWarn; txt = cOnPrimary; }
+      else if (viz.i === idx || viz.j === idx) { fill = cPrimary; txt = cOnPrimary; }
+      else if (viz.sentinel === idx) { fill = cBg; stroke = cWarn; }
+      const dim = (viz.l !== undefined && (idx < viz.l || idx > viz.r)) ? 0.3 : 1;
+      inner += `<g opacity="${dim}">
+        <rect x="${x}" y="${y}" width="${barW}" height="${bh}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+        <text x="${x + barW/2}" y="${y + bh/2 + 5}" text-anchor="middle" fill="${txt}" font-family="IBM Plex Mono" font-size="14" font-weight="600">${v}</text>
+        <text x="${x + barW/2}" y="242" text-anchor="middle" fill="${cMuted}" font-family="IBM Plex Mono" font-size="11">[${idx}]</text>
+      </g>`;
+      const ptrs = [];
+      if (viz.i === idx) ptrs.push('i');
+      if (viz.j === idx) ptrs.push('j');
+      if (viz.min === idx) ptrs.push('m');
+      if (viz.l === idx) ptrs.push('l');
+      if (viz.r === idx) ptrs.push('r');
+      if (viz.sentinel === idx) ptrs.push('H');
+      if (ptrs.length) {
+        inner += `<text x="${x + barW/2}" y="264" text-anchor="middle" fill="${cPrimary}" font-family="IBM Plex Mono" font-size="12" font-weight="700">${ptrs.join(',')}</text>`;
+      }
+    });
+  } else if (viz.type === 'gcd') {
+    const maxV = Math.max(viz.m || 1, viz.n || 1, 1);
+    const mw = Math.max(20, Math.round(((viz.m || 0) / maxV) * 440));
+    const nw = Math.max(0, Math.round(((viz.n || 0) / maxV) * 440));
+    inner += `<text x="30" y="45" fill="${cText}" font-family="IBM Plex Mono" font-size="15">m = ${viz.m}</text>
+      <rect x="130" y="25" width="${mw}" height="28" fill="${cPrimary}"/>
+      <text x="30" y="95" fill="${cText}" font-family="IBM Plex Mono" font-size="15">n = ${viz.n}</text>
+      <rect x="130" y="75" width="${nw}" height="28" fill="${cWarn}"/>`;
+    if (viz.t !== undefined) {
+      const tw = Math.max(10, Math.round((viz.t / maxV) * 440));
+      inner += `<text x="30" y="145" fill="${cText}" font-family="IBM Plex Mono" font-size="15">t = ${viz.t}</text>
+        <rect x="130" y="125" width="${tw}" height="24" fill="${cPos}"/>`;
+    }
+    (viz.hist || []).slice(-5).forEach((h, idx) => {
+      inner += `<text x="30" y="${180 + idx * 20}" fill="${cMuted}" font-family="IBM Plex Mono" font-size="13">${h}</text>`;
+    });
+    if (viz.done !== undefined) {
+      inner += `<rect x="420" y="195" width="190" height="46" fill="${cPos}"/>
+        <text x="515" y="224" text-anchor="middle" fill="${cOnPrimary}" font-family="IBM Plex Mono" font-size="16" font-weight="600">GCD = ${viz.done}</text>`;
+    }
+  } else if (viz.type === 'sieve') {
+    const cols = 10, cellW = 54, cellH = 44;
+    const keys = Object.keys(viz.A).map(Number);
+    keys.forEach((k, idx) => {
+      const r = Math.floor(idx / cols), c = idx % cols;
+      const x = 45 + c * (cellW + 4), y = 35 + r * (cellH + 6);
+      const elim = viz.A[k] === 0;
+      let fill = elim ? cSurface : cBg, stroke = cBorder, txt = elim ? cMuted : cText;
+      if (k === viz.p) { fill = cPos; txt = cOnPrimary; }
+      else if (k === viz.j) { fill = cErr; txt = cOnErr; }
+      else if (viz.done && !elim) { fill = cPrimary; txt = cOnPrimary; }
+      inner += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="${fill}" stroke="${stroke}"/>
+        <text x="${x + cellW/2}" y="${y + 27}" text-anchor="middle" fill="${txt}" font-family="IBM Plex Mono" font-size="14" ${elim ? 'text-decoration="line-through"' : ''}>${k}</text>`;
+    });
+  } else if (viz.type === 'matrix2') {
+    const drawM = (M, ox, oy, label, hi, isRow) => {
+      const sz = 40;
+      inner += `<text x="${ox}" y="${oy - 10}" fill="${cMuted}" font-family="IBM Plex Mono" font-size="13">${label}</text>`;
+      M.forEach((row, r) => row.forEach((val, c) => {
+        const active = hi && hi[0] === r && hi[1] === c;
+        inner += `<rect x="${ox + c*sz}" y="${oy + r*sz}" width="${sz-2}" height="${sz-2}" fill="${active ? cPrimary : cBg}" stroke="${cBorder}"/>
+          <text x="${ox + c*sz + sz/2 - 1}" y="${oy + r*sz + 24}" text-anchor="middle" fill="${active ? cOnPrimary : cText}" font-family="IBM Plex Mono" font-size="13">${val}</text>`;
+      }));
+    };
+    drawM(viz.A, 40, 70, 'A', viz.hiA);
+    inner += `<text x="195" y="135" fill="${cText}" font-family="IBM Plex Mono" font-size="20">×</text>`;
+    drawM(viz.B, 230, 70, 'B', viz.hiB);
+    inner += `<text x="385" y="135" fill="${cText}" font-family="IBM Plex Mono" font-size="20">=</text>`;
+    drawM(viz.C, 420, 70, 'C', viz.hiC);
+  } else if (viz.type === 'matrix1') {
+    const sz = 46, n = viz.M.length;
+    const ox = (W - n * sz) / 2, oy = 45;
+    viz.M.forEach((row, r) => row.forEach((val, c) => {
+      let fill = cBg, txt = cText;
+      if (viz.picks && viz.picks[r] === c) { fill = cPos; txt = cOnPrimary; }
+      if (viz.pair && ((viz.pair[0][0]===r && viz.pair[0][1]===c) || (viz.pair[1][0]===r && viz.pair[1][1]===c))) {
+        fill = viz.bad ? cErr : cPrimary; txt = viz.bad ? cOnErr : cOnPrimary;
+      }
+      inner += `<rect x="${ox + c*sz}" y="${oy + r*sz}" width="${sz-2}" height="${sz-2}" fill="${fill}" stroke="${cBorder}"/>
+        <text x="${ox + c*sz + sz/2 - 1}" y="${oy + r*sz + 28}" text-anchor="middle" fill="${txt}" font-family="IBM Plex Mono" font-size="15">${val}</text>`;
+    }));
+  } else if (viz.type === 'bits') {
+    const bin = viz.orig.toString(2);
+    inner += `<text x="320" y="45" text-anchor="middle" fill="${cText}" font-family="IBM Plex Mono" font-size="16">${viz.isFact ? `n = ${viz.orig}!` : `${viz.orig} = (${bin})₂`}</text>`;
+    const stack = viz.stack || [];
+    stack.slice(-6).forEach((item, idx) => {
+      const y = 230 - idx * 32;
+      inner += `<rect x="190" y="${y}" width="260" height="26" fill="${idx === stack.length - 1 ? cPrimary : cBg}" stroke="${cBorder}"/>
+        <text x="320" y="${y + 18}" text-anchor="middle" fill="${idx === stack.length - 1 ? cOnPrimary : cText}" font-family="IBM Plex Mono" font-size="13">${item}</text>`;
+    });
+  } else if (viz.type === 'string') {
+    const cw = 30, ox = Math.max(20, (W - viz.T.length * cw) / 2);
+    [...viz.T].forEach((ch, idx) => {
+      const isActive = viz.i >= 0 && idx >= viz.i && idx <= viz.i + viz.j;
+      let fill = cBg, txt = cText;
+      if (viz.found && idx >= viz.i && idx < viz.i + viz.P.length) { fill = cPos; txt = cOnPrimary; }
+      else if (isActive && idx === viz.i + viz.j) { fill = viz.match ? cPos : cErr; txt = viz.match ? cOnPrimary : cOnErr; }
+      inner += `<rect x="${ox + idx*cw}" y="70" width="${cw-2}" height="36" fill="${fill}" stroke="${cBorder}"/>
+        <text x="${ox + idx*cw + 14}" y="93" text-anchor="middle" fill="${txt}" font-family="IBM Plex Mono" font-size="14">${ch}</text>`;
+    });
+    if (viz.i >= 0) {
+      [...viz.P].forEach((ch, idx) => {
+        const x = ox + (viz.i + idx) * cw;
+        inner += `<rect x="${x}" y="125" width="${cw-2}" height="36" fill="${idx <= viz.j ? cPrimary : cSurface}" stroke="${cBorder}"/>
+          <text x="${x + 14}" y="148" text-anchor="middle" fill="${idx <= viz.j ? cOnPrimary : cText}" font-family="IBM Plex Mono" font-size="14">${ch}</text>`;
+      });
+    }
+  } else if (viz.type === 'geom') {
+    const sx = x => 70 + x * 48, sy = y => 255 - y * 23;
+    for (let g = 0; g <= 10; g += 2) {
+      inner += `<line x1="${sx(g)}" y1="25" x2="${sx(g)}" y2="255" stroke="${cBorder}" stroke-dasharray="2,3"/>`;
+      inner += `<line x1="70" y1="${sy(g)}" x2="550" y2="${sy(g)}" stroke="${cBorder}" stroke-dasharray="2,3"/>`;
+    }
+    (viz.hullEdges || []).forEach(([a, b]) => {
+      inner += `<line x1="${sx(viz.pts[a].x)}" y1="${sy(viz.pts[a].y)}" x2="${sx(viz.pts[b].x)}" y2="${sy(viz.pts[b].y)}" stroke="${cPos}" stroke-width="2.5"/>`;
+    });
+    if (viz.bestPair) {
+      const [a, b] = viz.bestPair;
+      inner += `<line x1="${sx(viz.pts[a].x)}" y1="${sy(viz.pts[a].y)}" x2="${sx(viz.pts[b].x)}" y2="${sy(viz.pts[b].y)}" stroke="${cPos}" stroke-width="3"/>`;
+    }
+    if (viz.curr) {
+      const [a, b] = viz.curr;
+      inner += `<line x1="${sx(viz.pts[a].x)}" y1="${sy(viz.pts[a].y)}" x2="${sx(viz.pts[b].x)}" y2="${sy(viz.pts[b].y)}" stroke="${cPrimary}" stroke-width="2" stroke-dasharray="5,4"/>`;
+    }
+    viz.pts.forEach((p, idx) => {
+      inner += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="6" fill="${cPrimary}"/>
+        <text x="${sx(p.x)+9}" y="${sy(p.y)-6}" fill="${cText}" font-family="IBM Plex Mono" font-size="11">P${idx}(${p.x},${p.y})</text>`;
+    });
+  } else if (viz.type === 'tsp') {
+    const coords = [{x:180,y:65},{x:460,y:65},{x:460,y:225},{x:180,y:225}];
+    for (let i = 0; i < 4; i++) {
+      for (let j = i + 1; j < 4; j++) {
+        const w = viz.W[`${i}-${j}`];
+        const mx = (coords[i].x + coords[j].x)/2, my = (coords[i].y + coords[j].y)/2;
+        inner += `<line x1="${coords[i].x}" y1="${coords[i].y}" x2="${coords[j].x}" y2="${coords[j].y}" stroke="${cBorder}" stroke-width="1.5"/>
+          <rect x="${mx-11}" y="${my-10}" width="22" height="18" fill="${cBg}"/>
+          <text x="${mx}" y="${my+4}" text-anchor="middle" fill="${cMuted}" font-family="IBM Plex Mono" font-size="12">${w}</text>`;
+      }
+    }
+    if (viz.tour && viz.tour.length === 5) {
+      for (let k = 0; k < 4; k++) {
+        const u = viz.tour[k], v = viz.tour[k+1];
+        inner += `<line x1="${coords[u].x}" y1="${coords[u].y}" x2="${coords[v].x}" y2="${coords[v].y}" stroke="${cPrimary}" stroke-width="3"/>`;
+      }
+    }
+    coords.forEach((pt, idx) => {
+      inner += `<circle cx="${pt.x}" cy="${pt.y}" r="18" fill="${cPrimary}"/>
+        <text x="${pt.x}" y="${pt.y+5}" text-anchor="middle" fill="${cOnPrimary}" font-family="IBM Plex Mono" font-size="15" font-weight="600">${viz.labels[idx]}</text>`;
+    });
+  } else if (viz.type === 'graph') {
+    const pos = [{x:320,y:45},{x:160,y:125},{x:320,y:125},{x:480,y:125},{x:100,y:230},{x:220,y:230},{x:400,y:230}];
+    viz.adj.forEach((nbrs, u) => nbrs.forEach(v => {
+      if (u < v) inner += `<line x1="${pos[u].x}" y1="${pos[u].y}" x2="${pos[v].x}" y2="${pos[v].y}" stroke="${cBorder}" stroke-width="1.5"/>`;
+    }));
+    (viz.treeEdges || []).forEach(([u, v]) => {
+      inner += `<line x1="${pos[u].x}" y1="${pos[u].y}" x2="${pos[v].x}" y2="${pos[v].y}" stroke="${cPos}" stroke-width="3"/>`;
+    });
+    pos.forEach((pt, idx) => {
+      let fill = cBg, txt = cText;
+      if (viz.curr === idx) { fill = cPrimary; txt = cOnPrimary; }
+      else if (viz.visited && viz.visited.includes(idx)) { fill = cPos; txt = cOnPrimary; }
+      inner += `<circle cx="${pt.x}" cy="${pt.y}" r="18" fill="${fill}" stroke="${cPrimary}" stroke-width="2"/>
+        <text x="${pt.x}" y="${pt.y+5}" text-anchor="middle" fill="${txt}" font-family="IBM Plex Mono" font-size="14" font-weight="600">${idx}</text>`;
+    });
+  } else if (viz.type === 'table') {
+    const y0 = 32, rh = 28;
+    inner += `<rect x="30" y="10" width="580" height="24" fill="${cSurface}"/>`;
+    viz.headers.forEach((h, i) => {
+      inner += `<text x="${560 - i * 145}" y="27" text-anchor="middle" fill="${cText}" font-size="12" font-weight="600">${h}</text>`;
+    });
+    viz.rows.forEach((row, r) => {
+      const y = y0 + r * rh + 12;
+      row.forEach((cell, i) => {
+        inner += `<text x="${560 - i * 145}" y="${y+14}" text-anchor="middle" fill="${cell.includes('★') ? cPos : cText}" font-family="IBM Plex Mono" font-size="12">${cell}</text>`;
+      });
+    });
+  }
+
+  stage.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تمثيل الخوارزمية">${inner}</svg>`;
+}
+
+// ==================== 5. UI CONTROLLERS ====================
+function getAlgo(id) {
+  return ALGORITHMS.find(a => a.id === id) || ALGORITHMS[0];
+}
+
+function renderCategories() {
+  const el = document.getElementById('cat-chips');
+  if (!el) return;
+  el.innerHTML = CATEGORIES.map(c =>
+    `<button type="button" class="chip ${state.category === c.id ? 'active' : ''}" onclick="setCategory('${c.id}')">${c.label}</button>`
+  ).join('');
+}
+
+function renderNav() {
+  const ul = document.getElementById('algo-nav');
+  const countEl = document.getElementById('nav-count');
+  if (!ul) return;
+  const q = state.search.trim().toLowerCase();
+  const list = ALGORITHMS.filter(a => {
+    const catOk = state.category === 'all' || a.cat === state.category;
+    const qOk = !q || a.nameAr.toLowerCase().includes(q) || a.nameEn.toLowerCase().includes(q) || a.catAr.includes(q);
+    return catOk && qOk;
+  });
+  if (countEl) countEl.textContent = String(list.length);
+  ul.innerHTML = list.map(a => {
+    const isActive = a.id === state.activeId;
+    const isDone = state.doneIds.includes(a.id);
+    return `<li>
+      <button type="button" class="algo-nav-btn ${isActive ? 'active' : ''}" onclick="selectAlgo('${a.id}')">
+        <span class="algo-num">${String(a.num).padStart(2, '0')}</span>
+        <span class="algo-title-wrap">
+          <span>${a.nameAr}</span>
+          <span class="algo-sub">${a.nameEn} · ${a.catAr}</span>
+        </span>
+        ${isDone ? `<span class="done-dot" title="مكتمل">✓</span>` : ``}
+      </button>
+    </li>`;
+  }).join('');
+}
+
+function highlightSyntax(line) {
+  const escaped = line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const cmIdx = escaped.indexOf('//');
+  let main = escaped, cm = '';
+  if (cmIdx !== -1) {
+    main = escaped.slice(0, cmIdx);
+    cm = `<span class="cm">${escaped.slice(cmIdx)}</span>`;
+  }
+  main = main.replace(/\b(Algorithm|for|to|do|while|if|then|else|return|and|each|in|swap)\b/g, `<span class="kw">$1</span>`);
+  return main + cm;
+}
+
+function renderActiveAlgo() {
+  stopPlay();
+  const a = getAlgo(state.activeId);
+  const titleEl = document.getElementById('algo-title');
+  const catEl = document.getElementById('algo-cat-badge');
+  const sumEl = document.getElementById('algo-summary');
+  const lblEl = document.getElementById('custom-input-label');
+  const inpEl = document.getElementById('custom-input');
+  const codeEl = document.getElementById('code-box');
+  const stepsEl = document.getElementById('algo-steps-list');
+  const traceEl = document.getElementById('algo-trace-text');
+  const compEl = document.getElementById('complexity-tbody');
+  const optEl = document.getElementById('algo-opt-text');
+  const notesEl = document.getElementById('algo-notes');
+
+  if (titleEl) titleEl.textContent = `${a.num}. ${a.nameAr} (${a.nameEn})`;
+  if (catEl) catEl.textContent = a.catAr;
+  if (sumEl) sumEl.textContent = a.summary;
+  if (lblEl) lblEl.textContent = a.inputLabel;
+  if (inpEl) inpEl.value = a.defaultInput;
+  if (codeEl) {
+    codeEl.innerHTML = a.code.map((ln, idx) =>
+      `<div class="code-line" id="code-ln-${idx + 1}"><span class="ln">${idx + 1}</span><span>${highlightSyntax(ln)}</span></div>`
+    ).join('');
+  }
+  if (stepsEl) stepsEl.innerHTML = a.steps.map(s => `<li>${s}</li>`).join('');
+  if (traceEl) traceEl.textContent = a.traceText;
+  if (compEl) {
+    compEl.innerHTML = `
+      <tr><td>أفضل حالة (Best)</td><td><span class="mono">${a.complexity.best}</span></td></tr>
+      <tr><td>متوسط الحالة (Average)</td><td><span class="mono">${a.complexity.avg}</span></td></tr>
+      <tr><td>أسوأ حالة (Worst)</td><td><span class="mono">${a.complexity.worst}</span></td></tr>
+      <tr><td>التعقيد المكاني (Space)</td><td><span class="mono">${a.complexity.space}</span></td></tr>
+    `;
+  }
+  if (optEl) optEl.textContent = a.optimizations;
+  if (notesEl) notesEl.value = state.notes[a.id] || '';
+
+  updateDoneUI();
+  updateKPIs();
+  buildFrames(a.defaultInput);
+}
+
+function buildFrames(inputStr) {
+  const a = getAlgo(state.activeId);
+  state.frames = a.buildTrace(inputStr);
+  state.frameIdx = 0;
+  const kpiSteps = document.getElementById('kpi-steps');
+  if (kpiSteps) kpiSteps.textContent = String(state.frames.length);
+  renderFrame();
+}
+
+function renderFrame() {
+  if (!state.frames.length) return;
+  const f = state.frames[state.frameIdx];
+  const counterEl = document.getElementById('step-counter');
+  const noteEl = document.getElementById('step-note');
+  const varsEl = document.getElementById('vars-grid');
+  const lineBadge = document.getElementById('active-line-badge');
+
+  if (counterEl) counterEl.textContent = `${state.frameIdx + 1} / ${state.frames.length}`;
+  if (noteEl) noteEl.textContent = f.note;
+  if (lineBadge) lineBadge.textContent = `Line ${f.line}`;
+
+  document.querySelectorAll('.code-line.active').forEach(el => el.classList.remove('active'));
+  const activeLine = document.getElementById(`code-ln-${f.line}`);
+  if (activeLine) activeLine.classList.add('active');
+
+  if (varsEl) {
+    varsEl.innerHTML = Object.entries(f.vars || {}).map(([k, v]) =>
+      `<div class="var-chip"><span>${k}:</span><bdi dir="ltr">${v}</bdi></div>`
+    ).join('');
+  }
+  renderSVG(f.viz);
+}
+
+function updateDoneUI() {
+  const isDone = state.doneIds.includes(state.activeId);
+  const btn = document.getElementById('btn-mark-done');
+  const txt = document.getElementById('done-btn-text');
+  if (btn) btn.className = isDone ? 'btn btn-primary' : 'btn';
+  if (txt) txt.textContent = isDone ? 'مكتملة ✓' : 'تحديد كمكتمل';
+}
+
+function updateKPIs() {
+  const a = getAlgo(state.activeId);
+  const kpiAct = document.getElementById('kpi-active');
+  const kpiDone = document.getElementById('kpi-done');
+  const kpiWorst = document.getElementById('kpi-worst');
+  if (kpiAct) kpiAct.textContent = `${String(a.num).padStart(2, '0')} / 23`;
+  if (kpiDone) kpiDone.textContent = `${state.doneIds.length} / 23`;
+  if (kpiWorst) kpiWorst.textContent = a.complexity.worst;
+}
+
+// ==================== 6. EVENT HANDLERS (HOISTED) ====================
+function selectAlgo(id) {
+  state.activeId = id;
+  renderNav();
+  renderActiveAlgo();
+  persistState();
+}
+
+function setCategory(cat) {
+  state.category = cat;
+  renderCategories();
+  renderNav();
+}
+
+function handleSearch(val) {
+  state.search = val;
+  renderNav();
+}
+
+function applyCustomInput() {
+  const inp = document.getElementById('custom-input');
+  const msg = document.getElementById('input-msg');
+  if (!inp) return;
+  const v = inp.value.trim();
+  if (!v) {
+    if (msg) { msg.className = 'status-msg'; msg.textContent = `يرجى إدخال قيمة صالحة أو الضغط على "عشوائي".`; }
+    return;
+  }
+  stopPlay();
+  buildFrames(v);
+  if (msg) { msg.className = 'status-msg ok'; msg.textContent = `تم تحديث المحاكي بالمدخلات الجديدة.`; }
+}
+
+function clearInputMsg() {
+  const msg = document.getElementById('input-msg');
+  if (msg) msg.textContent = '';
+}
+
+function randomizeInput() {
+  const a = getAlgo(state.activeId);
+  const val = a.randomGen();
+  const inp = document.getElementById('custom-input');
+  if (inp) inp.value = val;
+  stopPlay();
+  buildFrames(val);
+  clearInputMsg();
+}
+
+function stepNext() {
+  if (state.frameIdx < state.frames.length - 1) {
+    state.frameIdx++;
+    renderFrame();
+  } else {
+    stopPlay();
+  }
+}
+
+function stepPrev() {
+  stopPlay();
+  if (state.frameIdx > 0) {
+    state.frameIdx--;
+    renderFrame();
+  }
+}
+
+function resetSim() {
+  stopPlay();
+  state.frameIdx = 0;
+  renderFrame();
+}
+
+function togglePlay() {
+  if (state.playing) stopPlay();
+  else startPlay();
+}
+
+function startPlay() {
+  if (state.frameIdx >= state.frames.length - 1) state.frameIdx = 0;
+  state.playing = true;
+  const txt = document.getElementById('play-text');
+  if (txt) txt.textContent = `إيقاف`;
+  state.timer = setInterval(() => {
+    if (state.frameIdx < state.frames.length - 1) {
+      state.frameIdx++;
+      renderFrame();
+    } else {
+      stopPlay();
+    }
+  }, state.speed);
+}
+
+function stopPlay() {
+  state.playing = false;
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  const txt = document.getElementById('play-text');
+  if (txt) txt.textContent = `تشغيل`;
+}
+
+function setSpeed(val) {
+  state.speed = Number(val) || 700;
+  const el = document.getElementById('speed-val');
+  if (el) el.textContent = `${state.speed}ms`;
+  if (state.playing) { stopPlay(); startPlay(); }
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  applyTheme();
+  renderFrame();
+  persistState();
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const lbl = document.getElementById('theme-label');
+  if (lbl) lbl.textContent = state.theme === 'dark' ? `الوضع النهاري` : `الوضع الليلي`;
+}
+
+function toggleDone() {
+  const idx = state.doneIds.indexOf(state.activeId);
+  if (idx === -1) state.doneIds.push(state.activeId);
+  else state.doneIds.splice(idx, 1);
+  updateDoneUI();
+  updateKPIs();
+  renderNav();
+  persistState();
+}
+
+function saveNote(val) {
+  state.notes[state.activeId] = val;
+  persistState();
+}
+
+function exportNotes() {
+  const lines = [`ملخص دراسة الخوارزميات (${state.doneIds.length}/23 مكتملة)`, `========================================`];
+  ALGORITHMS.forEach(a => {
+    const done = state.doneIds.includes(a.id) ? '[مكتملة]' : '[قيد الدراسة]';
+    const note = (state.notes[a.id] || '').trim();
+    lines.push(`${a.num}. ${a.nameAr} (${a.nameEn}) ${done} — الأسوأ: ${a.complexity.worst}`);
+    if (note) lines.push(`   ملاحظة: ${note}`);
+  });
+  const content = lines.join(`\n`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content,
+      contentType: 'text/plain',
+      encoding: 'UTF-8',
+      filename: 'algorithms-study-notes.txt'
+    });
+  }
+}
+
+// ==================== 7. STATE PERSISTENCE & INIT ====================
+async function persistState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+  try {
+    await window.notebookAppApi.setAppState({
+      activeId: state.activeId,
+      theme: state.theme,
+      doneIds: state.doneIds,
+      notes: state.notes
+    });
+  } catch (_) {}
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) {
+        if (saved.activeId) state.activeId = saved.activeId;
+        if (saved.theme === 'dark' || saved.theme === 'light') state.theme = saved.theme;
+        if (Array.isArray(saved.doneIds)) state.doneIds = saved.doneIds;
+        if (saved.notes && typeof saved.notes === 'object') state.notes = saved.notes;
+      }
+    } catch (_) {}
+  }
+
+  applyTheme();
+  renderCategories();
+  renderNav();
+  renderActiveAlgo();
+
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+  if (typeof renderMathInElement === 'function') {
+    const mathEl = document.getElementById('math-reference');
+    if (mathEl) {
+      renderMathInElement(mathEl, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
